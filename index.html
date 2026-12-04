@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/noto-egyptian-subset.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="adventure.css?v=7" />
   <script src="adventure.js?v=8" defer></script>
-  <script src="pharaoh-depth.js?v=3" defer></script>
+  <script src="pharaoh-depth.js?v=4" defer></script>
   <script src="pharaoh-extras.js?v=2" defer></script>
   <script src="pharaoh-b3.js?v=2" defer></script>
   <style>
@@ -264,6 +264,31 @@
       text-underline-offset: .18em;
       overflow-wrap: anywhere;
     }
+    #pharaoh-depth-content .depth-sources {
+      border-top: 1px solid var(--border-soft);
+      margin-top: 1rem;
+    }
+    #pharaoh-depth-content .depth-sources > summary {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-warm);
+    }
+    #pharaoh-depth-content .depth-sources > summary::before { content: "＋"; margin-right: .5rem; }
+    #pharaoh-depth-content .depth-sources[open] > summary::before { content: "−"; }
+    #pharaoh-depth-content .depth-sources > summary:focus-visible {
+      outline: 2px solid var(--gold-warm);
+      outline-offset: 2px;
+    }
+    #pharaoh-depth-content .depth-sources ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    #pharaoh-depth-content .depth-sources li { margin-bottom: .35rem; }
     .story-illustration {
       margin-top: 1rem;
       overflow: hidden;
