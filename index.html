@@ -226,9 +226,6 @@
       cursor: pointer;
       transition: r 0.15s ease;
     }
-    #pharaoh-depth {
-      background-color: var(--bg-subtle);
-    }
     #site-media figure { border-color: var(--border-soft); }
     #site-media a, #pharaoh-depth-content a { color: var(--gold-warm); }
     .timeline-slider:focus-visible {
@@ -236,13 +233,6 @@
       outline-offset: 4px;
     }
 
-    #pharaoh-depth summary {
-      cursor: pointer;
-      list-style: none;
-    }
-    #pharaoh-depth summary::-webkit-details-marker { display: none; }
-    #pharaoh-depth summary .depth-toggle::before { content: "展開 ＋"; }
-    #pharaoh-depth[open] summary .depth-toggle::before { content: "收起 −"; }
     #pharaoh-depth-content section + section {
       border-top: 1px solid var(--border-soft);
       padding-top: 1rem;
@@ -275,7 +265,10 @@
       font-size: 1rem;
       font-weight: 700;
       color: var(--gold-warm);
+      cursor: pointer;
+      list-style: none;
     }
+    #pharaoh-depth-content .depth-sources > summary::-webkit-details-marker { display: none; }
     #pharaoh-depth-content .depth-sources > summary::before { content: "＋"; margin-right: .5rem; }
     #pharaoh-depth-content .depth-sources[open] > summary::before { content: "−"; }
     #pharaoh-depth-content .depth-sources > summary:focus-visible {
@@ -540,13 +533,10 @@
             <p id="narrative-legacy" class="text-[color:var(--ink-main)]"></p>
           </div>
         </section>
-        <details id="pharaoh-depth" class="card-museum rounded-xl" hidden>
-          <summary class="flex min-h-14 items-center justify-between gap-2 rounded-xl px-5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A6526] sm:px-6">
-            <h3 class="font-serif-display text-xl font-bold text-[color:var(--ink-main)]">深入這一幕</h3>
-            <span class="depth-toggle shrink-0 text-sm font-semibold text-[color:var(--gold-warm)]" aria-hidden="true"></span>
-          </summary>
-          <div id="pharaoh-depth-content" class="px-5 pb-5 sm:px-6 sm:pb-6"></div>
-        </details>
+        <section id="pharaoh-depth" class="card-museum rounded-xl p-5 sm:p-6" hidden aria-labelledby="pharaoh-depth-title">
+          <h3 id="pharaoh-depth-title" class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">深入這一幕</h3>
+          <div id="pharaoh-depth-content" class="mt-2"></div>
+        </section>
 
         <section id="site-media" class="card-museum rounded-xl p-5 sm:p-6" hidden aria-labelledby="site-media-title">
           <h3 id="site-media-title" class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">遺跡與文物</h3>

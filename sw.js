@@ -1,6 +1,6 @@
 // Service worker: versioned offline cache for the site shell.
 // Bump CACHE_VERSION whenever any precached file changes.
-const CACHE_VERSION = 'egypt-pharaohs-v5';
+const CACHE_VERSION = 'egypt-pharaohs-v6';
 const PRECACHE = [
   './',
   'index.html',
