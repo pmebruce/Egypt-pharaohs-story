@@ -1,6 +1,6 @@
 # 古埃及史：法老與時代（約 3100 BCE — 30 BCE）
 
-參考 `us-presidents-story` 架構打造的繁體中文古埃及法老歷史互動導覽網站，涵蓋 8 大歷史時期與 17 幕代表性法老。
+參考 `us-presidents-story` 架構打造的繁體中文古埃及法老歷史互動導覽網站，涵蓋 8 大歷史時期與 21 幕代表性法老，並可依 6 條主題線跨朝代串讀（每一幕的歸線理由都附出處）。
 
 ## 部署至 GitHub Pages
 
@@ -37,6 +37,11 @@ npx tailwindcss@3.4.17 -i tw-in.css -o tailwind.css --minify \
 
 ## 尼羅河疆域動畫、名號與檔案卡（第三批）
 
-- `assets/nile-geo.json`：由 Natural Earth 1:10m（公有領域）的陸地、湖泊與河流中心線裁切簡化而成，另含六個瀑布與遺址座標（取自 Wikipedia 條目座標）以及 13 個時代的概略範圍。範圍是沿河道約 30 公里寬的示意帶，加上幾個方框表示海外屬地，不是精確國界；每個時代都附文獻出處。
+- `assets/nile-geo.json`：由 Natural Earth 1:10m（公有領域）的陸地、湖泊與河流中心線裁切簡化而成，另含六個瀑布與遺址座標（取自 Wikipedia 條目座標）以及 14 個時代的概略範圍。範圍是沿河道約 30 公里寬的示意帶，加上幾個方框表示海外屬地，不是精確國界；每個時代都附文獻出處。
 - `pharaoh-b3.js`：名號（王名圈／荷魯斯名框）、法老檔案卡（在位、王朝、都城、陵墓、代表性建築、出處）與疆域動畫。名號的符號排列取自 Wikipedia 資訊框的 WikiHiero 寫法，符號以 Unicode 埃及象形文字字元顯示。
-- `assets/noto-egyptian-subset.woff2`：Noto Sans Egyptian Hieroglyphs 的子集（只含用到的 60 個字元），授權為 SIL Open Font License 1.1，全文見 `assets/OFL-NotoSansEgyptianHieroglyphs.txt`。
+- `assets/noto-egyptian-subset.woff2`：Noto Sans Egyptian Hieroglyphs 的子集（只含用到的 71 個字元），授權為 SIL Open Font License 1.1，全文見 `assets/OFL-NotoSansEgyptianHieroglyphs.txt`。
+
+## 主題線與新增章節（第四批）
+
+- 主題線資料寫在 `index.html` 的 `THEMES`（6 條線與說明）和 `THEME_NOTES`（每一幕歸入某條線的理由與出處連結）。每一幕的 `themes` 欄位必須和 `THEME_NOTES` 的鍵一致，測試會檢查。
+- 第四批新增斯尼夫魯、阿蒙霍特普三世、塞提一世、奈克塔內布二世四幕；地圖遺跡若是岩窟墓但不在帝王谷東谷（如 WV22），在 `adventure.js` 的 `sites` 加上 `outsideValley: true`。
