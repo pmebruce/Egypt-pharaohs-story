@@ -8,11 +8,13 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png" />
   <title>古埃及史：法老與時代（約 3100 BCE — 30 BCE）</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="tailwind.css?v=2" />
-  <link rel="stylesheet" href="adventure.css?v=6" />
+  <link rel="stylesheet" href="tailwind.css?v=3" />
+  <link rel="preload" href="assets/noto-egyptian-subset.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="adventure.css?v=7" />
   <script src="adventure.js?v=6" defer></script>
   <script src="pharaoh-depth.js?v=2" defer></script>
   <script src="pharaoh-extras.js?v=1" defer></script>
+  <script src="pharaoh-b3.js?v=1" defer></script>
   <style>
     :root {
       color-scheme: dark;
@@ -503,6 +505,20 @@
           </div>
         </section>
 
+
+        <!-- 第三批：名號與檔案卡 -->
+        <section id="pharaoh-profile" class="card-museum rounded-xl p-4 sm:p-5" hidden aria-labelledby="pharaoh-profile-title">
+          <h3 id="pharaoh-profile-title" class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">名號與檔案</h3>
+          <p class="text-sm text-[color:var(--ink-muted)] mt-0.5">象形文字以 Unicode 字元排出，排列依維基百科資訊框的 WikiHiero 寫法；真實碑銘的符號、排法與方向會因時代和地點而不同。</p>
+          <div id="profile-names" class="royal-names mt-3"></div>
+          <dl id="profile-facts" class="profile-facts mt-3"></dl>
+          <details class="profile-src mt-3">
+            <summary>資料來源</summary>
+            <ul id="profile-sources"></ul>
+            <p class="profile-font-note">字型：Noto Sans Egyptian Hieroglyphs（SIL Open Font License 1.1，本站只收錄用到的字元；<a href="assets/OFL-NotoSansEgyptianHieroglyphs.txt" target="_blank" rel="noopener">授權全文</a>）。</p>
+          </details>
+        </section>
+
         <!-- Interactive Egypt Territory & Sites Map -->
         <section class="card-museum rounded-xl p-4 sm:p-5">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -539,7 +555,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-[#FFAD72] inline-block"></span>都城與關鍵地點
               </span>
             </div>
-            <span class="text-[11px] text-[color:var(--ink-muted)]">底圖：Natural Earth 現代國界（僅示意古代範圍）</span>
+            <span class="text-[11px] text-[color:var(--ink-muted)]">底圖：Natural Earth 現代國界（僅示意古代範圍）；河道：Natural Earth 河流中心線；圓圈數字為尼羅河瀑布</span>
           </div>
           <p id="map-note" class="mt-2.5 text-base text-[color:var(--ink-main)] bg-[color:var(--bg-subtle)] border border-[color:var(--border-soft)] rounded-md px-3 py-2 leading-relaxed"></p>
         </section>
@@ -623,6 +639,50 @@
         </section>
       </div>
     </div>
+
+    <!-- 第三批：尼羅河疆域變遷（概略） -->
+    <section id="nile-territory" class="card-museum rounded-xl p-4 sm:p-6" aria-labelledby="nile-territory-title">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <h3 id="nile-territory-title" class="font-serif-display text-xl font-bold text-[color:var(--ink-main)]">尼羅河疆域變遷（概略）</h3>
+          <p class="text-sm text-[color:var(--ink-muted)] mt-0.5">真實河道、三角洲與六個瀑布；各時代範圍只是概略示意，界線以文獻描述為準，每一格都附出處。</p>
+        </div>
+        <button id="nile-chapter" type="button" class="nile-btn">回到這一幕的時代</button>
+      </div>
+      <div class="nile-layout mt-4">
+        <div class="nile-map-wrap">
+          <svg id="nile-svg" class="nile-svg" role="img" aria-labelledby="nile-frame-title"></svg>
+          <p id="nile-status" class="nile-status" aria-live="polite"></p>
+        </div>
+        <div class="nile-panel">
+          <div class="nile-controls" role="group" aria-label="疆域動畫控制">
+            <button id="nile-prev" type="button" class="nile-btn" aria-label="上一個時代">◀</button>
+            <button id="nile-play" type="button" class="nile-btn nile-play" aria-pressed="false">▶ 播放</button>
+            <button id="nile-next" type="button" class="nile-btn" aria-label="下一個時代">▶</button>
+            <span id="nile-step" class="nile-step"></span>
+          </div>
+          <input id="nile-slider" type="range" min="0" max="12" value="0" step="1" class="nile-slider timeline-slider" aria-label="選擇時代" />
+          <p class="nile-year"><span id="nile-frame-year"></span><span class="nile-approx">概略</span></p>
+          <h4 id="nile-frame-title" class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]" aria-live="polite"></h4>
+          <ul id="nile-legend" class="nile-legend"></ul>
+          <p id="nile-frame-note" class="nile-note"></p>
+          <div class="nile-src">
+            <p class="nile-src-head">這一格的出處</p>
+            <ul id="nile-sources"></ul>
+          </div>
+          <details class="nile-about">
+            <summary>關於這張地圖</summary>
+            <ul>
+              <li>河道、湖泊與陸地：<span id="nile-credit"></span></li>
+              <li>①～⑥ 為尼羅河六個瀑布：<span id="nile-cat-src"></span></li>
+              <li>納瑟湖是 1960 年代亞斯文高壩形成的現代水庫，這裡沿用河道中心線表示，不代表古代河面。</li>
+              <li>三角洲只畫出現代的羅塞塔與杜姆亞特兩條支流；古代支流更多，位置也不同。</li>
+              <li>色塊是沿河道約 30 公里寬的示意帶，不代表古代真的有清楚的國界線；色塊之間的空白表示界線不明。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
 
     <!-- Historical Timeline Section -->
     <section id="timeline-section" class="card-museum rounded-xl p-5 sm:p-6">
@@ -2240,11 +2300,34 @@
         svgEl('text', { x: width / 2, y: 22, 'text-anchor': 'middle', 'font-size': 11, fill: '#DCC3A6' }, svg).textContent = '向量座標模式（底圖載入中或離線）';
       }
 
-      const nileCoords = [SITES.napata, SITES.abusimbel, SITES.thebes, SITES.abydos, SITES.amarna, SITES.memphis, SITES.delta].map(s => project(s.coords));
-      svgEl('path', {
-        d: 'M' + nileCoords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L'),
-        fill: 'none', stroke: '#73C0B2', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.78
-      }, svg);
+      const nileGeo = window.NILE_GEO;
+      if (nileGeo) {
+        // 第三批：Natural Earth 真實河道（由 pharaoh-b3.js 載入）取代原本的折線示意
+        const lineD = rings => rings.map(r => {
+          let d = '';
+          for (let i = 0; i < r.length; i += 2) {
+            const [x, y] = project([r[i], r[i + 1]]);
+            d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+          }
+          return d;
+        }).join('');
+        svgEl('path', { d: lineD(nileGeo.rivers.nile) + lineD(nileGeo.rivers.branches), fill: 'none', stroke: '#73C0B2', 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.9, class: 'mini-nile' }, svg);
+        const catG = svgEl('g', { class: 'mini-cataracts' }, svg);
+        nileGeo.cataracts.forEach(([lon, lat, n]) => {
+          const [x, y] = project([lon, lat]);
+          if (x < -10 || y < -10 || x > width + 10 || y > height + 10) return;
+          const cg = svgEl('g', { transform: `translate(${x.toFixed(1)},${y.toFixed(1)})` }, catG);
+          svgEl('title', {}, cg).textContent = `尼羅河第${n}瀑布`;
+          svgEl('circle', { r: 5.5, fill: '#1F3B3A', stroke: '#9FE0D3', 'stroke-width': 1 }, cg);
+          svgEl('text', { y: 3, 'text-anchor': 'middle', 'font-size': 7.5, 'font-weight': 700, fill: '#CFF3EA' }, cg).textContent = n;
+        });
+      } else {
+        const nileCoords = [SITES.napata, SITES.abusimbel, SITES.thebes, SITES.abydos, SITES.amarna, SITES.memphis, SITES.delta].map(s => project(s.coords));
+        svgEl('path', {
+          d: 'M' + nileCoords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L'),
+          fill: 'none', stroke: '#73C0B2', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.78
+        }, svg);
+      }
 
       const arcGroup = svgEl('g', {}, svg);
       (cfg.arcs || []).forEach(([fromKey, toKey]) => {

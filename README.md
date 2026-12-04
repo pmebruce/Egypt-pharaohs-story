@@ -5,7 +5,7 @@
 ## 部署至 GitHub Pages
 
 1. 在 GitHub 建立新儲存庫（例如 `egypt-pharaohs-story`），設為 **Public**。
-2. 將本專案的全部檔案（`index.html`、`adventure.js`、`adventure.css`、`pharaoh-depth.js`、`pharaoh-extras.js`、`tailwind.css`、`sw.js`、`manifest.webmanifest`、`README.md` 與 `assets/` 資料夾）上傳（或 `git push`）至 `main` 分支根目錄。
+2. 將本專案的全部檔案（`index.html`、`adventure.js`、`adventure.css`、`pharaoh-depth.js`、`pharaoh-extras.js`、`pharaoh-b3.js`、`tailwind.css`、`sw.js`、`manifest.webmanifest`、`README.md` 與 `assets/` 資料夾）上傳（或 `git push`）至 `main` 分支根目錄。
 3. 前往儲存庫的 **Settings → Pages**，在 **Build and deployment** 選擇 **Deploy from a branch**，分支選 `main`、資料夾選 `/ (root)` 並儲存。
 4. 等待約 1–2 分鐘，即可透過 `https://<你的帳號>.github.io/<儲存庫名稱>/` 瀏覽。
 
@@ -16,7 +16,7 @@
 ```bash
 printf '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n' > tw-in.css
 npx tailwindcss@3.4.17 -i tw-in.css -o tailwind.css --minify \
-  --content "./index.html,./adventure.js,./pharaoh-depth.js,./pharaoh-extras.js"
+  --content "./index.html,./adventure.js,./pharaoh-depth.js,./pharaoh-extras.js,./pharaoh-b3.js"
 ```
 
 重建後請把 `index.html` 中的 `tailwind.css?v=` 與 `sw.js` 的 `PRECACHE` 版本號一起加一，並更新 `sw.js` 的 `CACHE_VERSION`，讓舊快取失效。
@@ -34,3 +34,9 @@ npx tailwindcss@3.4.17 -i tw-in.css -o tailwind.css --minify \
 - `assets/artifacts/` 的圖像來自紐約大都會藝術博物館 Open Access（CC0）與 Wikimedia Commons 上的 CC0 或公有領域檔案；授權在製作時經兩者的 API 逐件核對。每張圖在網站上都附館藏頁或 Commons 檔案頁連結。年代是館方標示，可能與本站年表不同。
 - 「原典摘譯」的英文逐字取自公版譯本（Breasted《Ancient Records of Egypt》1906、Budge 1912、Carter & Mace 1923、Loeb 版 Herodotus／Pausanias／Plutarch），並附可直接翻到該頁的連結；中文為本站摘譯。
 - 資料都寫在 `pharaoh-extras.js` 開頭的 `DATA` 物件裡。
+
+## 尼羅河疆域動畫、名號與檔案卡（第三批）
+
+- `assets/nile-geo.json`：由 Natural Earth 1:10m（公有領域）的陸地、湖泊與河流中心線裁切簡化而成，另含六個瀑布與遺址座標（取自 Wikipedia 條目座標）以及 13 個時代的概略範圍。範圍是沿河道約 30 公里寬的示意帶，加上幾個方框表示海外屬地，不是精確國界；每個時代都附文獻出處。
+- `pharaoh-b3.js`：名號（王名圈／荷魯斯名框）、法老檔案卡（在位、王朝、都城、陵墓、代表性建築、出處）與疆域動畫。名號的符號排列取自 Wikipedia 資訊框的 WikiHiero 寫法，符號以 Unicode 埃及象形文字字元顯示。
+- `assets/noto-egyptian-subset.woff2`：Noto Sans Egyptian Hieroglyphs 的子集（只含用到的 60 個字元），授權為 SIL Open Font License 1.1，全文見 `assets/OFL-NotoSansEgyptianHieroglyphs.txt`。
