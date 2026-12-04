@@ -421,6 +421,9 @@ body[data-adventure-view="story"] #explore-nav,
   padding-block: .35rem;
 }
 #adventure-heading { scroll-margin-top: 64px; }
+#history-heading, #chapter-history { scroll-margin-top: 72px; }
+.pin-label { white-space: nowrap; }
+.pin-multi .pin-label { right: auto; left: calc(50% + 8px); }
 .history-picture img, .history-picture svg,
 .pin-image img, .pin-image svg,
 .choice-image img, .choice-image svg {

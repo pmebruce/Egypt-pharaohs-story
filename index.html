@@ -6,13 +6,12 @@
   <meta name="theme-color" content="#17110e" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png" />
-  <title>古埃及史：法老與時代（約 3150 BCE — 30 BCE）</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
-  <link rel="stylesheet" href="adventure.css?v=4" />
-  <script src="adventure.js?v=4" defer></script>
-  <script src="pharaoh-depth.js" defer></script>
+  <title>古埃及史：法老與時代（約 3100 BCE — 30 BCE）</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="tailwind.css?v=1" />
+  <link rel="stylesheet" href="adventure.css?v=5" />
+  <script src="adventure.js?v=5" defer></script>
+  <script src="pharaoh-depth.js?v=2" defer></script>
   <style>
     :root {
       color-scheme: dark;
@@ -129,6 +128,15 @@
       transition: opacity 0.15s ease;
       z-index: 20;
       max-width: 210px;
+    }
+
+    #main-stage { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+    #main-stage section, #main-stage [id] { scroll-margin-top: 84px; }
+    #quote-zh.quote-note {
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      border-left-style: dashed !important;
     }
 
     #playback-bar {
@@ -253,7 +261,7 @@
                 古埃及史：法老與時代
               </h1>
               <span class="text-sm px-2 py-0.5 rounded bg-white/10 text-[color:var(--gold-warm)] border border-white/15">
-                約 3150 BCE — 30 BCE
+                約 3100 BCE — 30 BCE
               </span>
             </div>
             <p class="text-sm sm:text-base text-[color:var(--ink-muted)] mt-0.5">
@@ -322,7 +330,7 @@
     <section class="history-scale-panel" aria-labelledby="history-scale-title">
       <h3 id="history-scale-title" class="font-serif-display">年代總覽</h3>
       <div id="history-scale" aria-label="按年份比例排列的時期"></div>
-      <p class="adventure-note">約西元前 3150–30 年。色帶標示各幕涵蓋的年代，留白表示這套故事未收錄的時段。</p>
+      <p class="adventure-note">約西元前 3100–30 年。色帶標示各幕涵蓋的年代，留白表示這套故事未收錄的時段。</p>
       <div id="history-era-links" aria-label="跳到時期"></div>
     </section>
     <div id="history-filters" role="group" aria-label="時間線閱讀方式">
@@ -340,7 +348,7 @@
         <label for="pharaoh-select" class="sr-only sm:not-sr-only text-sm font-semibold text-[color:var(--ink-muted)] shrink-0">
           人物與任期
         </label>
-        <select id="pharaoh-select" class="flex-1 min-w-0 max-w-md min-h-11 bg-[color:var(--bg-control)] border border-[color:var(--border-soft)] rounded-md px-3 py-1.5 text-base text-[color:var(--ink-main)] font-medium focus:outline-none focus:ring-2 focus:ring-[#C5963B]"></select>
+        <select id="pharaoh-select" class="flex-1 w-full min-w-0 max-w-md truncate min-h-11 bg-[color:var(--bg-control)] border border-[color:var(--border-soft)] rounded-md px-3 py-1.5 text-base text-[color:var(--ink-main)] font-medium focus:outline-none focus:ring-2 focus:ring-[#C5963B]"></select>
       </div>
       <div class="flex items-center gap-3 text-xs sm:text-sm">
         <span class="hidden sm:inline text-[color:var(--ink-muted)]">鍵盤 <kbd class="px-1.5 py-0.5 bg-[color:var(--bg-control)] border border-[color:var(--border-soft)] rounded text-[11px]">←</kbd> <kbd class="px-1.5 py-0.5 bg-[color:var(--bg-control)] border border-[color:var(--border-soft)] rounded text-[11px]">→</kbd> 切換</span>
@@ -449,7 +457,7 @@
           <div class="p-4 bg-[color:var(--bg-control)] border-t border-[color:var(--border-soft)]">
             <p id="stage-plate-caption" class="text-base text-[color:var(--ink-main)] leading-relaxed"></p>
             <p class="text-sm text-[color:var(--ink-muted)] mt-1">
-              典藏風格歷史意象圖版（依該時期代表遺址與建築特徵繪製）
+              示意繪製圖版（非文物照片；依該時期遺址與建築特徵想像繪製，細節未必精確）
             </p>
           </div>
         </section>
@@ -465,7 +473,7 @@
             </div>
             <div class="inline-flex rounded-md border border-[color:var(--border-soft)] bg-[color:var(--bg-subtle)] p-0.5 text-sm">
               <button id="btn-map-start" type="button" class="px-2.5 py-1 rounded font-medium transition">
-                任初
+                初期
               </button>
               <button id="btn-map-peak" type="button" class="px-2.5 py-1 rounded font-medium transition">
                 極盛／任末
@@ -490,7 +498,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-[#FFAD72] inline-block"></span>都城與關鍵地點
               </span>
             </div>
-            <span class="text-[10px] text-[color:var(--ink-muted)]">底圖：Natural Earth</span>
+            <span class="text-[11px] text-[color:var(--ink-muted)]">底圖：Natural Earth 現代國界（僅示意古代範圍）</span>
           </div>
           <p id="map-note" class="mt-2.5 text-base text-[color:var(--ink-main)] bg-[color:var(--bg-subtle)] border border-[color:var(--border-soft)] rounded-md px-3 py-2 leading-relaxed"></p>
         </section>
@@ -545,9 +553,7 @@
             <h3 class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">
               碑銘與歷史文獻摘句
             </h3>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-[color:var(--bg-subtle)] text-[color:var(--gold-warm)] border border-[color:var(--border-soft)]">
-              本站編譯
-            </span>
+            <span id="quote-type" class="text-xs px-2 py-0.5 rounded bg-[color:var(--bg-subtle)] text-[color:var(--gold-warm)] border border-[color:var(--border-soft)]"></span>
           </div>
           <blockquote id="quote-zh" class="font-serif-display text-lg text-[color:var(--ink-main)] leading-relaxed pl-3.5 border-l-3 border-[color:var(--gold-warm)]" style="border-left-width: 3px;"></blockquote>
           <p id="quote-en" class="text-sm sm:text-base text-[color:var(--ink-muted)] italic mt-2.5 leading-relaxed"></p>
@@ -581,7 +587,7 @@
     <section id="timeline-section" class="card-museum rounded-xl p-5 sm:p-6">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div>
-          <h3 class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">歷史時間軸（約 3150 BCE — 30 BCE）</h3>
+          <h3 class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">歷史時間軸（約 3100 BCE — 30 BCE）</h3>
           <p class="text-sm text-[color:var(--ink-muted)] mt-0.5">點擊下方時期色帶或拖曳滑桿，快速跨越三千年王朝更迭</p>
         </div>
         <span id="timeline-active-label" class="text-xs sm:text-sm font-semibold text-[color:var(--gold-warm)] bg-[color:var(--bg-subtle)] px-3 py-1 rounded-full border border-[color:var(--border-soft)]"></span>
@@ -597,7 +603,7 @@
       <div class="space-y-2">
         <input id="timeline-slider" type="range" min="0" max="16" value="0" class="w-full timeline-slider" aria-label="時間軸滑桿" />
         <div class="grid grid-cols-3 gap-2 text-xs sm:text-sm text-[color:var(--ink-muted)] [&>span:nth-child(2)]:text-center [&>span:last-child]:text-right">
-          <span>約 3150 BCE（那爾邁）</span>
+          <span>約 3100 BCE（那爾邁）</span>
           <span>約 1479 BCE（新王國巔峰）</span>
           <span>30 BCE（克麗奧佩脫拉七世）</span>
         </div>
@@ -631,10 +637,13 @@
     <!-- Footer -->
     <footer class="text-sm text-[color:var(--ink-muted)] pt-2 pb-6 border-t border-[color:var(--border-soft)] space-y-1.5 leading-relaxed">
       <p>
-        <strong>年表說明：</strong>古埃及早王朝、古王國與中王國的絕對紀年學界存在些微差異，本站採用大英百科全書（Britannica）、紐約大都會藝術博物館（Met Museum）與 World History Encyclopedia 通行之主流埃及學紀年範圍，共收錄 8 大時期、17 幕代表性法老。
+        <strong>年表說明：</strong>第二十六王朝（664 BCE）以前的年代都是約數，越早誤差越大，不同學者的年表可相差數十年。本站在位年代以 Ian Shaw 主編《The Oxford History of Ancient Egypt》（2000）的年表為主（經<a class="underline" href="https://www.artic.edu/digital-publications/42/ancient-egyptian-art-at-the-art-institute-of-chicago/192/ancient-egyptian-chronology" target="_blank" rel="noopener noreferrer">芝加哥藝術博物館年表</a>轉引）；該表未列的君主，依各幕所附資料採常見年代。共收錄 8 個時期、17 幕代表性法老。
       </p>
       <p>
-        <strong>地圖與圖版：</strong>互動向量地圖採用 Natural Earth（world-atlas TopoJSON）與實測考古遺址經緯度繪製；時代意象插畫為本站專屬典藏風格圖版，內嵌載入以避免外部圖床延遲。
+        <strong>地圖與圖版：</strong>各幕的「疆域與重心」小地圖以 Natural Earth 現代國界（world-atlas 1:50m，已存於本站）為底，國界僅用來示意古代勢力範圍；遺址點為考古遺址經緯度。「沿尼羅河探訪」地圖為簡化繪製的場景插畫。時代圖版與場景插圖都是本站示意繪製，不是文物照片；遺跡照片取自 Wikimedia Commons，作者與授權逐張標示。
+      </p>
+      <p>
+        <strong>摘句標示：</strong>原文譯文＝古代文獻或銘文的譯文摘錄，中文由本站自公版英譯轉譯；改寫摘要＝本站摘述，不是逐字引文；後世記載＝晚於事件的古典作家記述，可能含傳說；資料說明＝沒有可直接引用的原文。
       </p>
     </footer>
   </main>
@@ -661,7 +670,7 @@
       </div>
 
       <div class="flex min-w-0 items-center gap-2">
-        <label for="playback-speed" class="sr-only sm:not-sr-only text-sm text-[color:var(--ink-muted)]">模式</label>
+        <label for="playback-speed" class="sr-only sm:not-sr-only whitespace-nowrap shrink-0 text-sm text-[color:var(--ink-muted)]">模式</label>
         <select id="playback-speed" class="bg-[color:var(--bg-subtle)] border border-white/20 rounded-md min-h-11 px-2 py-1.5 text-base text-white focus:outline-none focus:ring-2 focus:ring-[#C5963B]">
           <option value="1">1× 語音朗讀</option>
           <option value="2">2× 自動（8秒）</option>
@@ -701,13 +710,13 @@
     };
 
     const ERAS = [
-      { id: 'era0', code: '序章', label: '上下埃及統一', span: '約 3150–2686 BCE', color: '#8C6239' },
+      { id: 'era0', code: '序章', label: '上下埃及統一', span: '約 3100–2686 BCE', color: '#8C6239' },
       { id: 'era1', code: '01',   label: '古王國與金字塔', span: '約 2686–2181 BCE', color: '#C5963B' },
       { id: 'era2', code: '02',   label: '中王國文藝復興', span: '約 2055–1650 BCE', color: '#2F6F6D' },
-      { id: 'era3', code: '03',   label: '新王國與帝國擴張', span: '約 1550–1425 BCE', color: '#1E4E79' },
-      { id: 'era4', code: '04',   label: '阿瑪納宗教革命', span: '約 1353–1324 BCE', color: '#B85D19' },
-      { id: 'era5', code: '05',   label: '拉美西斯與海上民族', span: '約 1279–1155 BCE', color: '#A63A2B' },
-      { id: 'era6', code: '06',   label: '後期王朝與庫施復興', span: '約 744–610 BCE',   color: '#5B4B8A' },
+      { id: 'era3', code: '03',   label: '新王國前期與帝國擴張', span: '約 1550–1425 BCE（新王國整體約 1550–1069）', color: '#1E4E79' },
+      { id: 'era4', code: '04',   label: '阿瑪納宗教革命', span: '約 1352–1327 BCE', color: '#B85D19' },
+      { id: 'era5', code: '05',   label: '拉美西斯與海上民族', span: '約 1279–1153 BCE', color: '#A63A2B' },
+      { id: 'era6', code: '06',   label: '後期王朝與庫施復興', span: '約 747–610 BCE',   color: '#5B4B8A' },
       { id: 'era7', code: '07',   label: '希臘化與法老終章', span: '332–30 BCE',       color: '#3A5A40' }
     ];
 
@@ -782,30 +791,32 @@
         dynasty: '第一王朝',
         nameZh: '那爾邁',
         nameEn: 'Narmer',
-        epithet: '戴上紅白雙冠的統一者，開啟古埃及王朝紀元',
-        yearsText: '約 3150–3100 BCE',
-        startBce: 3150,
-        reignYears: 50,
-        capital: '孟菲斯（白城）',
+        epithet: "常被視為統一上下埃及的早期君主，第一王朝之始",
+        yearsText: "約 3100 BCE 前後（在位年數不詳）",
+        startBce: 3100,
+        reignYears: null,
+        reignText: "不詳",
+        capital: "不詳（後世傳統歸於孟菲斯）",
         plateImg: PLATES.early,
-        plateCaption: '早王朝時期尼羅河畔的石造神廟與蘆葦舟，見證上下埃及首度整合為統一王權。',
-        turningPoint: '將尼羅河谷的上埃及與三角洲的下埃及合而為一，確立延續三千年的雙冠王權與象形文字行政體系。',
+        plateCaption: '尼羅河畔的神廟與船隻（示意圖；石造列柱神廟是後世形式，並非早王朝建築的復原）。',
+        turningPoint: "一般認為上下埃及的政治整合在他前後完成；那爾邁調色板以白冠、紅冠圖像表達這種王權主張。統一其實是幾代人累積的過程，「首位統一者」的歸屬仍有爭議。",
         themes: ['unification', 'religion', 'reform'],
         inherited: '前王朝末期，尼羅河谷由上埃及（希拉孔波利斯一帶）與下埃及（三角洲地區）多個城邦與地方勢力分立，彼此透過河運貿易與軍事衝突爭奪主導權。',
-        choices: '《那爾邁調色板》在兩面分別呈現他戴紅冠與白冠，將南北整合表達為王權主張。孟菲斯位於南北交界，後來成為重要行政中心，建城年代與創建者難以確認。',
-        legacy: '奠定古埃及「兩地之主」的國家認同與中央行政雛形，並使早期象形文字正式成為紀錄王權、賦稅與歷史事件的工具。',
-        quoteZh: '「上下埃及之王那爾邁，頭戴白冠擊潰北境之敵，再戴紅冠巡視統一後的兩地。」',
-        quoteEn: 'Narmer, wearing the White Crown of Upper Egypt on one face and the Red Crown of Lower Egypt on the reverse of the Narmer Palette (c. 3100 BCE).',
-        quoteSource: '《那爾邁調色板》圖像銘文解析（開羅埃及博物館典藏）',
-        quoteUrl: 'https://www.worldhistory.org/egypt/',
+        choices: "《那爾邁調色板》在兩面分別呈現他戴白冠與紅冠，將南北整合表達為王權主張。孟菲斯位於南北交界，後來成為重要行政中心；希羅多德與曼涅托把建城歸於傳說中的開國者美尼斯，但建城年代與創建者難以確認。",
+        legacy: "「兩地之主」的王權觀念此後延續約三千年；早期象形文字已用於標示王名、器物與物資，但當時的行政制度能成熟到什麼程度，證據仍然有限。",
+        quoteType: "資料說明",
+        quoteZh: "那爾邁調色板兩面頂端的王名框（serekh）內，以鯰魚（nʿr）與鑿子（mr）兩個符號拼出「那爾邁」之名；畫面其餘是圖像與少量標籤字，沒有敘述統一經過的完整句子，因此這裡不列引文。",
+        quoteEn: "The serekhs at the top of both faces contain the catfish (nʿr) and chisel (mr) signs that spell Narmer's name; the palette carries images and short labels, not a narrative text.",
+        quoteSource: "那爾邁調色板（開羅埃及博物館藏，希拉孔波利斯出土）器物說明",
+        quoteUrl: "https://en.wikipedia.org/wiki/Narmer_Palette",
         milestones: [
-          { year: '約 3150 BCE', text: '統一上埃及與下埃及，結束前王朝時期並開啟第一王朝。' },
-          { year: '早王朝時期', text: '南北交界的孟菲斯地區逐漸成為行政重心，確切建城年代不明。' },
-          { year: '約 3100 BCE', text: '葬於阿拜多斯烏姆・卡伯王陵區，成為早王朝法老聖地傳統。' }
+          { year: "約 3100 BCE 前後", text: "上下埃及的政治整合在此前後完成（確切年代與過程仍有爭議）。" },
+          { year: "早王朝時期", text: "南北交界的孟菲斯地區逐漸成為行政重心，確切建城年代不明。" },
+          { year: "年代不詳", text: "阿拜多斯烏姆卡伯的 B17／B18 墓室通常歸給那爾邁。" }
         ],
         links: [
-          { title: 'Britannica：Ancient Egypt', url: 'https://www.britannica.com/place/ancient-Egypt' },
-          { title: 'World History：Ancient Egypt', url: 'https://www.worldhistory.org/egypt/' }
+          { title: "Wikipedia：Narmer Palette（那爾邁調色板）", url: "https://en.wikipedia.org/wiki/Narmer_Palette" },
+          { title: "Wikipedia：Narmer（那爾邁）", url: "https://en.wikipedia.org/wiki/Narmer" }
         ],
         map: {
           start: {
@@ -815,7 +826,7 @@
             sites: ['abydos', 'thebes'],
             capitalSite: 'abydos',
             arcs: [['abydos', 'memphis']],
-            note: '任初勢力集中於上埃及尼羅河谷（阿拜多斯與底比斯一帶），正準備向北推進整合三角洲。'
+            note: '初期勢力集中於上埃及尼羅河谷（阿拜多斯與底比斯一帶），正準備向北推進整合三角洲。'
           },
           peak: {
             subtitle: '統一完成・紅白雙冠兩地一統',
@@ -835,30 +846,31 @@
         dynasty: '第三王朝',
         nameZh: '左塞爾',
         nameEn: 'Djoser',
-        epithet: '古王國揭幕者，與宰相印和闐共築史上首座石造金字塔',
-        yearsText: '約 2630–2611 BCE',
-        startBce: 2630,
+        epithet: "第三王朝君主，以薩卡拉階梯金字塔留名，傳統上與印和闐並提",
+        yearsText: "約 2667–2648 BCE",
+        startBce: 2667,
         reignYears: 19,
         capital: '孟菲斯',
         plateImg: PLATES.old,
         plateCaption: '古王國時期於孟菲斯西岸沙漠高地拔地而起的石造金字塔建築群與祭道。',
-        turningPoint: '在建築師印和闐設計下，首度以全石材建造薩卡拉階梯金字塔，宣告古王國紀念建築時代來臨。',
+        turningPoint: "薩卡拉階梯金字塔是已知最早的大型石造王陵建築群。一般認為由高級官員印和闐主持，但同時代銘文只記下他的頭銜，「設計者」之說主要來自後世傳統。",
         themes: ['monuments', 'reform', 'religion'],
         inherited: '早王朝時期王陵仍以泥磚馬斯塔巴（Mastaba）為主，且地方行政尚在磨合，王室正尋求更穩固的中央官僚與神權象徵。',
-        choices: '左塞爾重用博學宰相印和闐，將傳統泥磚陵墓向上堆疊為六層石灰岩階梯金字塔，並將各地原有的獨立聚落整合為由法老直轄的「州」（Nome）行政區。',
-        legacy: '徹底改寫人類大型石造建築史，也確立了古王國高度集權的孟菲斯宮廷體制與「神王」形象。',
-        quoteZh: '「下埃及之王財務官、大宮總管、赫利奧波利斯大祭司、雕塑家與建築師印和闐。」',
-        quoteEn: 'Inscription on the base of Djoser’s statue honoring his vizier and architect Imhotep at Saqqara.',
-        quoteSource: '左塞爾雕像底座銘文（薩卡拉階梯金字塔建築群）',
-        quoteUrl: 'https://whc.unesco.org/en/list/86/',
+        choices: "左塞爾在薩卡拉營建王陵：原本的馬斯塔巴經多次擴建，最後疊成六階石灰岩階梯金字塔，四周再以圍牆、院落與祭典建築構成整座葬祭園區。印和闐是他的高級官員，名字與頭銜刻在左塞爾雕像的底座上。",
+        legacy: "改寫了大型石造建築的歷史，也顯示古王國宮廷已能長期動員勞力、石材與工匠。",
+        quoteType: "改寫摘要",
+        quoteZh: "薩卡拉出土的左塞爾雕像底座，在王名旁刻有印和闐的名字與頭銜，包括掌管下埃及國王財物的官職與赫利奧波利斯大祭司等；銘文沒有「建築師」一詞。",
+        quoteEn: "The base of a statue of Djoser from Saqqara records the name and titles of Imhotep, among them chancellor of the king and high priest at Heliopolis; it does not call him an architect.",
+        quoteSource: "左塞爾雕像底座銘文（薩卡拉出土，現藏開羅）；本站摘述，非逐字譯文",
+        quoteUrl: "https://en.wikipedia.org/wiki/Imhotep",
         milestones: [
-          { year: '約 2630 BCE', text: '即位第三王朝，於孟菲斯建立穩固宮廷與中央行政。' },
-          { year: '約 2625 BCE', text: '委任印和闐於薩卡拉動工建造史上首座大型石造階梯金字塔。' },
-          { year: '約 2615 BCE', text: '開採西奈半島綠松石與銅礦，強化國家資源調度能力。' }
+          { year: "約 2667 BCE", text: "即位為第三王朝君主，王室墓地自阿拜多斯轉向孟菲斯附近的薩卡拉。" },
+          { year: "在位期間", text: "階梯金字塔由馬斯塔巴多次擴建，最終形成六階外觀。" },
+          { year: "在位期間", text: "西奈的瓦迪馬格哈拉留有其時代的岩刻，顯示王室已派遠征隊前往取礦。" }
         ],
         links: [
-          { title: 'UNESCO：孟菲斯與金字塔墓區', url: 'https://whc.unesco.org/en/list/86/' },
-          { title: 'Wikipedia：History of Ancient Egypt', url: 'https://en.wikipedia.org/wiki/History_of_ancient_Egypt' }
+          { title: "UNESCO：孟菲斯及其墓地—吉薩至代赫舒爾金字塔區", url: "https://whc.unesco.org/en/list/86/" },
+          { title: "Wikipedia：Imhotep（印和闐）", url: "https://en.wikipedia.org/wiki/Imhotep" }
         ],
         map: {
           start: {
@@ -889,8 +901,8 @@
         nameZh: '古夫',
         nameEn: 'Khufu',
         epithet: '吉薩大金字塔建造者，古王國國力與工程組織的最高峰',
-        yearsText: '約 2551–2528 BCE',
-        startBce: 2551,
+        yearsText: "約 2589–2566 BCE",
+        startBce: 2589,
         reignYears: 23,
         capital: '孟菲斯',
         plateImg: PLATES.old,
@@ -898,20 +910,21 @@
         turningPoint: '建成古代世界七大奇蹟中唯一留存至今的吉薩大金字塔，展現無與倫比的國家糧食、物流與勞動力調度體系。',
         themes: ['monuments', 'reform'],
         inherited: '父親斯尼夫魯（Sneferu）已完成從階梯式到平滑面金字塔的技術演進（紅金字塔），留給古夫富足的國庫與成熟的石工團隊。',
-        choices: '古夫選定吉薩高地為永久王陵，調度尼羅河汎濫期農閒勞力與專業工匠，建立高度精細的後勤與港埠運輸系統，將石灰岩與亞斯文花崗岩精準組裝。',
+        choices: "古夫選定吉薩高地營建王陵，動員專業工匠與輪班勞力（勞動組織的細節仍有不同推論），以水運從圖拉運來石灰岩、從阿斯旺運來花崗岩，並建立連結紅海港口的後勤網絡。",
         legacy: '吉薩大金字塔成為古埃及文明最廣為人知的象徵，也反映出第四王朝中央集權達到史無前例的高度。',
-        quoteZh: '「梅勒日誌記錄著工隊自圖拉採石場裝載白色石灰岩，經運河運抵『古夫的地平線』工地。」',
-        quoteEn: 'The Diary of Merer (Wadi al-Jarf papyri) documents limestone shipments along the Nile canals to the Great Pyramid site, "Horizon of Khufu."',
-        quoteSource: '瓦迪阿爾賈夫紙草（梅勒日誌）與大金字塔考古研究',
-        quoteUrl: 'https://whc.unesco.org/en/list/86/',
+        quoteType: "原文譯文",
+        quoteZh: "「第 25 日：督察梅勒與他的班組整天在南圖拉拖運石材，夜宿南圖拉。第 26 日：督察梅勒與班組載滿石材，自南圖拉啟航，前往『古夫的地平線』，夜宿『古夫之湖』。」",
+        quoteEn: "Day 25: Inspector Merer spends the day with his phyle hauling stones in Tura South; spends the night at Tura South. Day 26: Inspector Merer casts off with his phyle from Tura South, loaded with stone, for Akhet-Khufu; spends the night at She-Khufu.",
+        quoteSource: "梅勒日誌（瓦迪傑爾夫紙草，古夫在位晚期）。英譯據 Tallet 的釋讀（經 Wikipedia 轉引），中文為本站轉譯；「古夫的地平線」即大金字塔",
+        quoteUrl: "https://en.wikipedia.org/wiki/Diary_of_Merer",
         milestones: [
-          { year: '約 2551 BCE', text: '繼承斯尼夫魯王位，啟動吉薩高原大型王陵規劃。' },
-          { year: '約 2540 BCE', text: '大規模動員圖拉採石場與紅海港埠補給線，興建大金字塔。' },
-          { year: '約 2528 BCE', text: '大金字塔與太陽船坑基本完工，奠定吉薩建築群格局。' }
+          { year: "約 2589 BCE", text: "繼承斯尼夫魯王位，在吉薩高地規劃王陵。" },
+          { year: "在位晚期", text: "梅勒日誌記錄船隊把圖拉石灰岩運往「古夫的地平線」工地。" },
+          { year: "約 2566 BCE", text: "古夫去世；大金字塔主體大致在他在位期間完成，南側船坑中的木船直到 1954 年才被發現。" }
         ],
         links: [
-          { title: 'UNESCO：吉薩至代赫舒爾金字塔群', url: 'https://whc.unesco.org/en/list/86/' },
-          { title: 'TheCollector：Essential Pharaohs', url: 'https://www.thecollector.com/essential-egyptian-pharaohs/' }
+          { title: "Wikipedia：Diary of Merer（梅勒日誌）", url: "https://en.wikipedia.org/wiki/Diary_of_Merer" },
+          { title: "Tallet & Marouard 2014｜The Harbor of Khufu（JSTOR）", url: "https://www.jstor.org/stable/10.5615/neareastarch.77.1.0004" }
         ],
         map: {
           start: {
@@ -941,30 +954,35 @@
         dynasty: '第六王朝',
         nameZh: '佩皮二世',
         nameEn: 'Pepi II',
-        epithet: '極長任期的幼主法老，見證古王國由盛轉衰與地方州長崛起',
-        yearsText: '約 2216–2153 BCE',
-        startBce: 2216,
-        reignYears: 63,
+        epithet: "年幼即位的法老；後世傳統說他在位極久，但年數有爭議。見證古王國晚期地方勢力上升",
+        yearsText: "約 2278 BCE 起（在位年數有爭議）",
+        startBce: 2278,
+        reignYears: 64,
+        reignUncertain: true,
+        reignText: "約 64 年（曼涅托記 94 年，有爭議）",
         capital: '孟菲斯',
         plateImg: PLATES.old,
         plateCaption: '第六王朝末期，王室金字塔規模大幅縮小，權力逐漸自孟菲斯流失至各州地方貴族。',
         turningPoint: '長期在位期間，地方官員影響力上升。王位承繼、地方權力與環境壓力，都是研究古王國瓦解時會比較的因素。',
         themes: ['reform', 'diplomacy'],
-        inherited: '佩皮二世年幼登基，初期由母后與外戚輔政；當時埃及仍維持對努比亞與遠方貿易（如象牙、烏木、香料）的派遺能力。',
-        choices: '為維繫國內穩定，王室持續授予地方州長免稅特權與世襲職位，雖短期換取效忠，卻使中央財政與對地方的控制力不斷被侵蝕。',
-        legacy: '佩皮二世過世後，王權迅速崩解並滑入長達百餘年的「第一中間期」，直到第十一王朝底比斯勢力才再度統一全國。',
-        quoteZh: '「陛下極為欣喜聽聞你自南方帶回一名會跳神舞的矮人，務必日夜守護他平安抵達宮廷。」',
-        quoteEn: 'Letter of young King Pepi II inscribed on the tomb of Harkhuf at Aswan, eagerly awaiting a dancing pygmy from Yam.',
-        quoteSource: '哈爾庫夫墓壁銘文（阿斯旺貴族墓群）',
-        quoteUrl: 'https://www.britannica.com/topic/list-of-pharaohs-of-ancient-Egypt',
+        inherited: "佩皮二世年幼登基，初期可能由母后安赫森梅莉拉二世輔政；當時埃及仍有能力派遣遠征隊深入努比亞，取得象牙、烏木與香料等遠方物產。",
+        choices: "王室透過任命、賞賜與免役敕令（例如給科普托斯神廟的敕令）維繫地方精英與神廟的合作；地方家族的職位逐漸世襲化。中央掌控力是否因此削弱、削弱到什麼程度，學界仍有討論。",
+        legacy: "佩皮二世之後，第六王朝只再延續數年，接著是短暫的第七、八王朝與地方政權並立的第一中間期（約 2160–2055 BCE），直到第十一王朝的底比斯勢力再度統一。",
+        quoteType: "原文譯文",
+        quoteZh: "「他隨你上船時，要派可靠的人守在船的兩側，免得他落水；夜裡他睡覺時，要派可靠的人睡在他帳篷旁，一夜查看十次。陛下想見這名侏儒，勝過想見西奈與龐特的貢物。」",
+        quoteEn: "When he goes down with thee into the vessel, appoint excellent people, who shall be beside him on each side of the vessel; take care lest he fall into the water. When he sleeps at night appoint excellent people, who shall sleep beside him in his tent; inspect ten times a night. My majesty desires to see this dwarf more than the gifts of Sinai and of Punt.",
+        quoteSource: "佩皮二世在位第 2 年致哈爾胡夫的書信，刻於阿斯旺哈爾胡夫墓。英譯：Breasted《Ancient Records of Egypt》I §353（1906，公版）；原文的 deneg 指侏儒，中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof01brea/page/161/mode/1up",
         milestones: [
-          { year: '約 2216 BCE', text: '年幼即位，早期展現對南方商旅與遠征隊的濃厚興趣。' },
-          { year: '約 2190 BCE', text: '地方州長（Nomarchs）權勢坐大，不再於孟菲斯陪葬而改葬各自領地。' },
-          { year: '約 2153 BCE', text: '超長任期結束，第六王朝隨之衰亡，古王國步入分裂。' }
+          { year: "約 2278 BCE", text: "年幼即位；在位第 2 年寫信給遠征歸來的哈爾胡夫。" },
+          { year: "在位中後期", text: "地方長官多在自己的州營建大型墓葬（這個趨勢在第五、六王朝已逐步出現）。" },
+          { year: "在位約第 62–63 年", text: "已知最晚的同時代紀年是「第 31 次牲畜普查之後一年」（哈特努布塗鴉 7 號）；若普查兩年一次，約為在位第 62–63 年，因此不少學者認為他在位約 64 年。" },
+          { year: "去世（年份不詳）", text: "若在位約 64 年，約在前 2214 年前後；若依曼涅托的 94 年之說（杜林王表記 90 餘年），則約在前 2184 年。第六王朝不久後結束。" }
         ],
         links: [
-          { title: 'Britannica：List of Pharaohs', url: 'https://www.britannica.com/topic/list-of-pharaohs-of-ancient-Egypt' },
-          { title: 'Wikipedia：History of Ancient Egypt', url: 'https://en.wikipedia.org/wiki/History_of_ancient_Egypt' }
+          { title: "Breasted 1906｜哈爾胡夫墓書信英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof01brea/page/161/mode/1up" },
+          { title: "Wikipedia：Autobiography of Harkhuf（哈爾胡夫自傳）", url: "https://en.wikipedia.org/wiki/Autobiography_of_Harkhuf" },
+          { title: "Wikipedia：Pepi II（在位年數爭議，引 Spalinger 1994、Goedicke、Baud）", url: "https://en.wikipedia.org/wiki/Pepi_II_Neferkare" }
         ],
         map: {
           start: {
@@ -974,7 +992,7 @@
             sites: ['memphis', 'abydos', 'thebes', 'abusimbel'],
             capitalSite: 'memphis',
             arcs: [['memphis', 'thebes'], ['thebes', 'abusimbel']],
-            note: '登基初期仍能派遣總督哈爾庫夫等人深入努比亞內陸進行長途貿易。'
+            note: '登基初期仍能派遣哈爾胡夫等官員深入努比亞內陸進行長途貿易。'
           },
           peak: {
             subtitle: '任末權力分散・中央威權退守孟菲斯周邊',
@@ -995,29 +1013,30 @@
         nameZh: '門圖霍特普二世',
         nameEn: 'Mentuhotep II',
         epithet: '終結第一中間期的再統一者，奠定中王國與底比斯盛世',
-        yearsText: '約 2051–2000 BCE',
-        startBce: 2051,
+        yearsText: "約 2055–2004 BCE",
+        startBce: 2055,
         reignYears: 51,
         capital: '底比斯',
         plateImg: PLATES.middle,
         plateCaption: '底比斯西岸崖壁下的階梯列柱祭廟與尼羅河風光，標誌中王國的政治與藝術復興。',
-        turningPoint: '擊敗北方的赫拉克利奧波利斯政權，結束長達一世紀的內戰分裂，正式開啟「中王國時期」。',
+        turningPoint: "擊敗北方的赫拉克利奧波利斯政權，結束第一中間期的分裂，一般以此作為中王國的開端。",
         themes: ['unification', 'monuments', 'warfare'],
-        inherited: '第一中間期埃及南北分裂，北方由第十王朝統治，南方底比斯的第十一王朝與之長期對峙，國家經濟與水利失修。',
-        choices: '門圖霍特普二世逐步向北推進並攻克北方政權，重整中央官僚、派軍鞏固邊防，並在底比斯西岸代爾埃爾巴哈里首創依山而建的階梯式柱廊祭廟。',
-        legacy: '使底比斯首度躍升為全國政治與宗教中心，其祭廟建築美學更成為五百年後哈特謝普蘇特神廟的直接靈感來源。',
-        quoteZh: '「上下埃及的再統一者，使兩地重歸和平與秩序（瑪阿特）的君主。」',
-        quoteEn: 'Mentuhotep II adopted the Horus name Sematawy — "He who unites the Two Lands" — celebrating Egypt’s reunification.',
-        quoteSource: '門圖霍特普二世荷魯斯王名「塞瑪塔維」（統一兩地者）',
-        quoteUrl: 'https://www.britannica.com/place/ancient-Egypt',
+        inherited: "第一中間期埃及有多個權力中心：北方由赫拉克利奧波利斯的第九、十王朝統治，南方底比斯的第十一王朝與之長期對峙。",
+        choices: "門圖霍特普二世逐步向北推進並擊敗北方政權，重整官僚與邊防，並在底比斯西岸代爾巴哈里營建依山而建、帶柱廊與平台的葬祭園區。",
+        legacy: "底比斯首度成為全國政治與宗教中心；他的祭殿與峭壁地形的結合，常被認為影響了約五百年後在旁興建的哈特謝普蘇特祭殿。",
+        quoteType: "資料說明",
+        quoteZh: "門圖霍特普二世在位期間數度更改荷魯斯名，統一後採用「塞瑪塔維」（Sematawy），意為「統一兩地者」。這是王名，不是敘事銘文；本站沒有找到可直接引用、記述統一經過的同時代文本，因此不列引文。",
+        quoteEn: "His later Horus name, Sematawy, means \"He who unites the Two Lands\".",
+        quoteSource: "門圖霍特普二世的荷魯斯名",
+        quoteUrl: "https://en.wikipedia.org/wiki/Mentuhotep_II",
         milestones: [
-          { year: '約 2051 BCE', text: '於底比斯繼位，展開對北方政權的長期軍事統合。' },
-          { year: '約 2040 BCE', text: '徹底統一上下埃及，改用荷魯斯王名「統一兩地者」，揭開中王國序幕。' },
-          { year: '約 2010 BCE', text: '完成代爾埃爾巴哈里階梯式陵廟，確立底比斯神聖地景。' }
+          { year: "約 2055 BCE", text: "於底比斯繼位，展開與北方政權的長期戰爭。" },
+          { year: "約 2040 BCE 前後", text: "完成統一（確切年份有爭議），改用荷魯斯名「統一兩地者」。" },
+          { year: "在位後期", text: "完成代爾巴哈里的葬祭園區，確立底比斯西岸的聖地地位。" }
         ],
         links: [
-          { title: 'Britannica：Ancient Egypt', url: 'https://www.britannica.com/place/ancient-Egypt' },
-          { title: 'Facts & Details：Rulers of Ancient Egypt', url: 'https://africame.factsanddetails.com/article/entry-99.html' }
+          { title: "Wikipedia：Mentuhotep II（門圖霍特普二世）", url: "https://en.wikipedia.org/wiki/Mentuhotep_II" },
+          { title: "牛津大學 Griffith Institute｜代爾巴哈里發掘資料", url: "https://egyptartefacts.griffith.ox.ac.uk/node/1074/" }
         ],
         map: {
           start: {
@@ -1047,30 +1066,33 @@
         dynasty: '第十二王朝',
         nameZh: '辛努塞爾特三世',
         nameEn: 'Senusret III',
-        epithet: '中王國最強勢的戰士法老與中央集權改革者',
-        yearsText: '約 1878–1839 BCE',
-        startBce: 1878,
+        epithet: "中王國以南方邊防與獨特王像著稱的君主",
+        yearsText: "約 1870–1831 BCE（在位長度有爭議）",
+        startBce: 1870,
         reignYears: 39,
+        reignUncertain: true,
+        reignText: "約 39 年（亦有約 19 年之說）",
         capital: '伊蒂塔威（孟菲斯南區）',
         plateImg: PLATES.middle,
         plateCaption: '中王國時期俯瞰尼羅河航道的泥磚邊境要塞與神廟景觀，體現嚴密的南方防務。',
-        turningPoint: '徹底削弱地方世襲貴族權力，並沿尼羅河第二瀑布興建龐大泥磚要塞鏈，將埃及南界推進至下努比亞深處。',
+        turningPoint: "在尼羅河第二瀑布一帶擴建、增建要塞，並立界碑劃定南界；地方州長家族的地位在他前後明顯下降。",
         themes: ['reform', 'warfare', 'unification'],
-        inherited: '第十二王朝雖已恢復繁榮，但地方州長家族仍握有龐大土地與私兵，且南方庫施（努比亞）勢力日漸崛起威脅金礦補給。',
-        choices: '辛努塞爾特三世重劃全國行政區為三大直轄部門，大幅壓縮世襲州長權勢；對外則數度親征努比亞，修築布亨（Buhen）等大型邊防堡壘並立界碑嚴格控管商旅。',
-        legacy: '使中王國步入權力與文學藝術的黃金年代，雕像也打破過往理想化面容，首度展現神情嚴峻、擔憂國事的寫實王權肖像。',
-        quoteZh: '「我已將邊界推得比祖先更遠；凡我子孫能守住這條邊界者，方為我真正的兒子。」',
-        quoteEn: 'Semna Boundary Stela of Senusret III: "I have made my boundary further south than my fathers... Now as for any son of mine who shall maintain this border, he is my son."',
-        quoteSource: '塞姆納邊界碑銘文（第十二王朝努比亞邊防遺跡）',
-        quoteUrl: 'https://en.wikipedia.org/wiki/History_of_ancient_Egypt',
+        inherited: "第十二王朝已恢復繁榮，但部分地方州長家族仍擁有可觀的土地與地方影響力；南方努比亞的庫施（克爾瑪）勢力也正在興起。",
+        choices: "辛努塞爾特三世重組行政（學界推論分為三大部門），地方州長家族的影響力隨之下降；對外數度親征努比亞，在第二瀑布一帶擴建、增建塞姆納等要塞（布亨要塞始建更早），並立界碑管控往來。",
+        legacy: "中王國在他之後進入穩定的盛期。他的雕像以深刻皺紋與沉重表情著稱；這多半是在表達一種承擔重任的王權形象，是否「寫實」反映本人面貌，學界看法不一。",
+        quoteType: "原文譯文",
+        quoteZh: "「我已把邊界推得比我的先祖更遠，我增益了所繼承的。……凡我的子孫守住陛下所立這條邊界者，就是我的兒子，是陛下所生。……凡放棄它、不為它而戰者，就不是我的兒子，不是我所生。」",
+        quoteEn: "I have made my boundary beyond (that) of my fathers; I have increased that which was bequeathed to me. … Now, as for every son of mine who shall maintain this boundary, which my majesty has made, he is my son, he is born to my majesty … Now, as for him who shall relax it, and shall not fight for it; he is not my son, he is not born to me.",
+        quoteSource: "塞姆納第二界碑（辛努塞爾特三世在位第 16 年）。英譯：Breasted《Ancient Records of Egypt》I §§657–660（1906，公版）；中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof01brea/page/296/mode/1up",
         milestones: [
-          { year: '約 1878 BCE', text: '即位第十二王朝，推動行政重組以終結地方州長割據隱患。' },
-          { year: '約 1870 BCE', text: '親率大軍南征努比亞，開鑿繞過第一瀑布的運河以利軍運。' },
-          { year: '約 1862 BCE', text: '於第二瀑布一帶築起塞姆納、布亨要塞群並立界碑固守南疆。' }
+          { year: "約 1870 BCE", text: "即位為第十二王朝君主。" },
+          { year: "在位第 8 年", text: "重新開鑿第一瀑布的運河以利南征（塞赫勒島銘文）。" },
+          { year: "在位第 16 年", text: "在第二瀑布的塞姆納立界碑，劃定南方邊界。" }
         ],
         links: [
-          { title: 'Wikipedia：History of Ancient Egypt', url: 'https://en.wikipedia.org/wiki/History_of_ancient_Egypt' },
-          { title: 'Britannica：List of Pharaohs', url: 'https://www.britannica.com/topic/list-of-pharaohs-of-ancient-Egypt' }
+          { title: "Breasted 1906｜塞姆納界碑英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof01brea/page/296/mode/1up" },
+          { title: "Wikipedia：Senusret III（辛努塞爾特三世）", url: "https://en.wikipedia.org/wiki/Senusret_III" }
         ],
         map: {
           start: {
@@ -1109,21 +1131,22 @@
         plateCaption: '新王國時期底比斯神廟與莊嚴方尖碑建築群，象徵埃及擺脫外族統治後的全面復興。',
         turningPoint: '攻陷外族喜克索斯人的都城阿瓦里斯並將其逐出埃及，結束第二中間期，奠定新王國對外主動防禦的帝國戰略。',
         themes: ['warfare', 'unification', 'transition'],
-        inherited: '第二中間期三角洲為西亞外族「喜克索斯人」盤踞，南方則有庫施王國夾擊；父王塞格嫩拉與兄長卡摩斯皆在抗戰中相繼離世。',
-        choices: '雅赫摩斯一世吸收對手引進的馬拉戰車與複合弓等新式武器，水陸並進攻下三角洲重鎮阿瓦里斯，隨後越境追擊至迦南南部，並回師收復下努比亞建立緩衝區。',
+        inherited: "第二中間期的三角洲由西亞出身的喜克索斯人統治，南方則有庫施王國。父王塞格嫩拉的木乃伊頭部留有致命傷，多被認為與對喜克索斯的戰事有關；前任卡摩斯曾北伐，但在位不久即去世，死因不明。",
+        choices: "雅赫摩斯一世運用當時已在埃及使用的馬拉戰車等軍事技術（多認為在喜克索斯時期傳入），水陸並進攻下阿瓦里斯，隨後圍攻迦南南部的沙魯亨，並南征下努比亞。",
         legacy: '開啟古埃及歷史上國力最輝煌的「新王國時期」，埃及從過往相對孤立的尼羅河王國轉型為積極經營西亞與努比亞的區域帝國。',
-        quoteZh: '「我隨國王赴戰，當阿瓦里斯城破時，我斬獲戰功並獲法老賜予榮譽黃金。」',
-        quoteEn: 'Autobiography of Ahmose, son of Ibana, recording the capture of Avaris and the expulsion of the Hyksos under Ahmose I.',
-        quoteSource: '海軍軍官阿赫摩斯・伊巴納之子自傳墓銘（埃爾卡布）',
-        quoteUrl: 'https://www.worldhistory.org/Egyptian_Empire/',
+        quoteType: "原文譯文",
+        quoteZh: "「軍隊在阿瓦里斯的帕傑德庫運河上作戰；我與敵人肉搏，帶回一隻手〔砍下的手作為戰功憑證〕。此事稟報王室傳令官，我獲賜英勇之金。……阿瓦里斯被攻下；我在那裡俘獲一男三女，共四人，陛下把他們賜給我為奴。」",
+        quoteEn: "One fought on the water in the canal: Pezedku of Avaris. Then I fought hand to hand, I brought away a hand. It was reported to the royal herald. One gave to me the gold of valor. … One captured Avaris; I took captive there one man and three women, total four heads, his majesty gave them to me for slaves.",
+        quoteSource: "埃巴納之子雅赫摩斯的墓中自傳（埃爾卡布）。英譯：Breasted《Ancient Records of Egypt》II §§9–12（1906，公版）；〔〕內為本站註，中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof02brea_0/page/7/mode/1up",
         milestones: [
-          { year: '約 1550 BCE', text: '繼承底比斯王位，創立第十八王朝。' },
-          { year: '約 1540 BCE', text: '攻陷喜克索斯都城阿瓦里斯，並追擊至迦南沙魯亨（Sharuhen）。' },
-          { year: '約 1530 BCE', text: '重整全國水利與神廟經濟，於阿拜多斯興建最後一座大型王室金字塔。' }
+          { year: "約 1550 BCE", text: "繼承底比斯王位，第十八王朝開始。" },
+          { year: "在位中期（確切年份不明）", text: "攻下喜克索斯都城阿瓦里斯，接著圍攻迦南南部的沙魯亨。" },
+          { year: "在位期間", text: "在阿拜多斯興建已知最後一座埃及王室金字塔。" }
         ],
         links: [
-          { title: 'World History：Egyptian Empire', url: 'https://www.worldhistory.org/Egyptian_Empire/' },
-          { title: 'Wikipedia：New Kingdom of Egypt', url: 'https://en.wikipedia.org/wiki/New_Kingdom_of_Egypt' }
+          { title: "Breasted 1906｜埃巴納之子雅赫摩斯自傳英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof02brea_0/page/7/mode/1up" },
+          { title: "Wikipedia：Ahmose I（雅赫摩斯一世）", url: "https://en.wikipedia.org/wiki/Ahmose_I" }
         ],
         map: {
           start: {
@@ -1153,30 +1176,32 @@
         dynasty: '第十八王朝',
         nameZh: '哈特謝普蘇特',
         nameEn: 'Hatshepsut',
-        epithet: '古埃及最具影響力的女法老，以和平貿易與建築傑作聞名',
-        yearsText: '約 1479–1458 BCE',
-        startBce: 1479,
-        reignYears: 21,
+        epithet: "古埃及最著名的女性法老之一，以龐特遠航與建築工程聞名",
+        yearsText: "約 1473–1458 BCE（1479 年起先以攝政理政）",
+        startBce: 1473,
+        reignYears: 15,
+        reignText: "稱王約 15 年（連攝政約 21 年）",
         capital: '底比斯',
         plateImg: PLATES.newk,
         plateCaption: '卡納克神廟高聳的花崗岩方尖碑與層疊柱廊神廟，展現第十八王朝的建築工藝巔峰。',
-        turningPoint: '由攝政王后正式加冕為法老，以長途海上貿易與大規模神廟營造取代連年征戰，創造二十餘年繁榮盛世。',
+        turningPoint: "由攝政王后正式稱王，與圖特摩斯三世名義上共治；任內以龐特遠航與大規模神廟營造著稱，也留有努比亞與黎凡特的軍事活動紀錄。",
         themes: ['succession', 'diplomacy', 'monuments'],
         inherited: '丈夫圖特摩斯二世早逝，繼位者圖特摩斯三世年幼，哈特謝普蘇特原以王后身分攝政，面臨宮廷權力與正統性的雙重考驗。',
-        choices: '她透過「阿蒙神聖誕生」神話與傳統法老服飾確立統治正統，派遣五艘遠洋大船出使紅海沿岸的「龐特之地」（Punt）帶回沒藥樹、乳香與黃金，並在代爾埃爾巴哈里建起驚艷後世的三層柱廊祭廟。',
-        legacy: '留給埃及充盈的國庫與無數建築瑰寶（包括卡納克巨型方尖碑）；雖在身後一度遭到刻意抹除王名，但其治國手腕至今備受史學界肯定。',
-        quoteZh: '「我使雙地繁榮，派遣船隊航向神聖的龐特之地，帶回芳香的沒藥樹栽種於阿蒙神的花園。」',
-        quoteEn: 'Relief inscriptions at Hatshepsut’s mortuary temple at Deir el-Bahari commemorating the maritime trade expedition to the Land of Punt.',
-        quoteSource: '代爾埃爾巴哈里祭廟《龐特遠征浮雕》銘文',
-        quoteUrl: 'https://www.britannica.com/topic/list-of-pharaohs-of-ancient-Egypt',
+        choices: "她透過「阿蒙神聖誕生」神話與傳統法老服飾確立統治正統，派遣船隊（浮雕畫出五艘）經紅海前往「龐特之地」（Punt），帶回沒藥樹、乳香、烏木與黃金，並在代爾巴哈里建起三層階台式祭殿。",
+        legacy: "留下大量建築，包括卡納克的巨型方尖碑；圖特摩斯三世晚年（她去世約二十年後）她的王名與形象遭有系統地抹除，今天她的營建與治國成就則受到廣泛重視。",
+        quoteType: "原文譯文",
+        quoteZh: "「船隻滿載龐特之地的奇珍：神之地的各種芳香木材、成堆的沒藥樹脂與新鮮沒藥樹、烏木與純象牙、艾姆的綠金、肉桂木……還有猿、猴、犬、南方豹皮，以及當地人和他們的孩子。自有王以來，從未有人帶回過這樣的東西。」",
+        quoteEn: "The loading of the ships very heavily with marvels of the country of Punt; all goodly fragrant woods of God's-Land, heaps of myrrh-resin, with fresh myrrh trees, with ebony and pure ivory, with green gold of Emu, with cinnamon wood … with apes, monkeys, dogs, and with skins of the southern panther, with natives and their children. Never was brought the like of this for any king who has been since the beginning.",
+        quoteSource: "代爾巴哈里哈特謝普蘇特祭殿的龐特浮雕題記。英譯：Breasted《Ancient Records of Egypt》II §265（1906，公版）；中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof02brea_0/page/109/mode/1up",
         milestones: [
-          { year: '約 1479 BCE', text: '以攝政身分掌理國政，數年後正式採用完整法老頭銜共同執政。' },
-          { year: '約 1470 BCE', text: '派遣規模空前的紅海貿易艦隊抵達龐特之地，開啟跨海商貿佳話。' },
-          { year: '約 1460 BCE', text: '於卡納克神廟立起巨型花崗岩方尖碑，並完成代爾埃爾巴哈里祭廟。' }
+          { year: "約 1479 BCE", text: "圖特摩斯三世年幼即位，她以攝政身分理政；約七年後正式稱王。" },
+          { year: "在位第 9 年前後", text: "派船隊抵達龐特之地，祭殿浮雕記錄了這趟遠航。" },
+          { year: "約 1460 年代 BCE", text: "在卡納克立起花崗岩方尖碑，並完成代爾巴哈里祭殿的主要工程。" }
         ],
         links: [
-          { title: 'Met Museum：List of Rulers', url: 'https://www.metmuseum.org/toah/hd/phar/hd_phar.htm' },
-          { title: 'TheCollector：Essential Pharaohs', url: 'https://www.thecollector.com/essential-egyptian-pharaohs/' }
+          { title: "Breasted 1906｜龐特浮雕題記英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof02brea_0/page/109/mode/1up" },
+          { title: "埃及觀光暨古物部｜哈特謝普蘇特祭殿", url: "https://egymonuments.gov.eg/monuments/hatshepsut-temple/" }
         ],
         map: {
           start: {
@@ -1186,7 +1211,7 @@
             sites: ['memphis', 'thebes', 'abusimbel'],
             capitalSite: 'thebes',
             arcs: [['thebes', 'memphis']],
-            note: '穩固底比斯阿蒙祭司團支持，修復喜克索斯時期受損的各地神廟。'
+            note: '她的銘文（如中埃及的斯佩歐斯・阿特米多斯）自稱修復了喜克索斯時期遭破壞的神廟。'
           },
           peak: {
             subtitle: '紅海貿易盛世・商路通達龐特與黎凡特',
@@ -1195,7 +1220,7 @@
             sites: ['delta', 'memphis', 'thebes', 'abusimbel'],
             capitalSite: 'thebes',
             arcs: [['thebes', 'abusimbel'], ['thebes', 'delta']],
-            note: '以和平外交與海上貿易為主軸，將香料、沒藥、烏木與珍寶源源不絕匯聚底比斯。'
+            note: '以龐特遠航等遠距貿易，把香料、沒藥、烏木與珍寶帶回底比斯。'
           }
         }
       },
@@ -1206,30 +1231,32 @@
         dynasty: '第十八王朝',
         nameZh: '圖特摩斯三世',
         nameEn: 'Thutmose III',
-        epithet: '被譽為「古埃及的拿破崙」，締造古埃及歷史最大疆域',
+        epithet: "以美吉多戰役與十餘次遠征著稱，締造新王國最大勢力範圍之一",
         yearsText: '約 1479–1425 BCE',
         startBce: 1479,
         reignYears: 54,
+        reignText: "約 54 年（前約 20 年與哈特謝普蘇特共治）",
         capital: '底比斯',
         plateImg: PLATES.newk,
-        plateCaption: '卡納克神廟壁面刻滿圖特摩斯三世十七次遠征的戰果與西亞貢品名錄。',
-        turningPoint: '在美吉多戰役大破迦南聯軍，二十年間發動十餘次遠征，將埃及帝國版圖北推至幼發拉底河、南達第四瀑布。',
+        plateCaption: '卡納克神廟的柱廊與壁面浮雕（示意圖）；圖特摩斯三世的《年代記》刻在卡納克，記錄遠征與西亞貢品。',
+        turningPoint: "在美吉多擊敗迦南與敘利亞城邦聯軍並圍城取勝，其後約二十年間發動十餘次遠征（《年代記》計 17 次），埃及勢力北達幼發拉底河、南達第四瀑布一帶。",
         themes: ['warfare', 'unification', 'diplomacy'],
         inherited: '哈特謝普蘇特逝世後，敘利亞—迦南諸邦在卡迭石王率領下群起反叛，意圖擺脫埃及宗主權。',
-        choices: '圖特摩斯三世親政首年即出奇兵穿越狹窄的阿魯納山道突襲美吉多獲勝；其後建立高效常備軍與海軍補給線，並將附庸國王子接往埃及宮廷教育，以軟硬兼施穩固帝國秩序。',
-        legacy: '建立古埃及史上最遼闊的帝國版圖與穩定的西亞朝貢體系，為後續阿蒙霍特普三世的黃金盛世奠定雄厚財富基礎。',
-        quoteZh: '「攻克美吉多，等同於攻克一千座城池！」',
-        quoteEn: 'Annals of Thutmose III at Karnak: "The capturing of Megiddo is the capturing of a thousand towns!"',
-        quoteSource: '卡納克神廟《圖特摩斯三世戰記》銘文',
-        quoteUrl: 'https://www.worldhistory.org/Egyptian_Empire/',
+        choices: "圖特摩斯三世單獨執政後的第一次遠征，就冒險穿越狹窄的阿魯納山道進逼美吉多；其後建立較有系統的軍事補給與海運路線，並把附庸國王子接到埃及宮廷教養，以軟硬兼施穩固勢力範圍。",
+        legacy: "建立新王國最遼闊的勢力範圍之一與西亞納貢網絡，為後來阿蒙霍特普三世的盛世奠定財富基礎。「古埃及的拿破崙」是近代的比喻：埃及學家 Breasted 在 1905 年的《埃及史》中說他「令人想起亞歷山大或拿破崙」。",
+        quoteType: "原文譯文",
+        quoteZh: "「……因為每一個叛亂國家的首領都在城裡；攻下美吉多，就等於攻下一千座城。」",
+        quoteEn: "because every chief of every country that has revolted is within it; and because it is the capture of a thousand cities, this capture of Megiddo.",
+        quoteSource: "卡納克《圖特摩斯三世年代記》第一次遠征。英譯：Breasted《Ancient Records of Egypt》II §432（1906，公版）；中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof02brea_0/page/185/mode/1up",
         milestones: [
-          { year: '約 1457 BCE', text: '親征並贏得史上首場有詳盡戰術記載的「美吉多戰役」。' },
-          { year: '約 1446 BCE', text: '遠征橫渡幼發拉底河，重創米坦尼王國並立石碑誌功。' },
-          { year: '約 1430 BCE', text: '完成卡納克節日殿與戰記浮雕，締造空前帝國威望。' }
+          { year: "約 1457 BCE", text: "在位第 23 年贏得美吉多戰役，這是最早留下較詳細經過的戰役之一。" },
+          { year: "約 1446 BCE", text: "在位第 33 年渡過幼發拉底河，打擊米坦尼並立碑。" },
+          { year: "在位中後期", text: "興建卡納克的「阿赫・門努」節日殿，並刻下《年代記》。" }
         ],
         links: [
-          { title: 'World History：Egyptian Empire', url: 'https://www.worldhistory.org/Egyptian_Empire/' },
-          { title: 'Wikipedia：Battle of Megiddo', url: 'https://en.wikipedia.org/wiki/Battle_of_Megiddo_(15th_century_BC)' }
+          { title: "Breasted 1906｜《年代記》美吉多段英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof02brea_0/page/185/mode/1up" },
+          { title: "Wikipedia：Battle of Megiddo（美吉多戰役）", url: "https://en.wikipedia.org/wiki/Battle_of_Megiddo_(15th_century_BC)" }
         ],
         map: {
           start: {
@@ -1260,29 +1287,30 @@
         nameZh: '阿肯那頓',
         nameEn: 'Akhenaten',
         epithet: '推動太陽神阿頓宗教革命的「異端法老」',
-        yearsText: '約 1353–1336 BCE',
-        startBce: 1353,
+        yearsText: "約 1352–1336 BCE",
+        startBce: 1352,
         reignYears: 17,
         capital: '阿瑪納（阿赫塔頓）',
         plateImg: PLATES.ramesses,
-        plateCaption: '新王國時期的巨型石雕與太陽神崇拜地景；阿肯那頓曾短暫以新都阿瑪納顛覆千年多神傳統。',
+        plateCaption: '新王國時期的巨型石雕與太陽神崇拜地景（示意圖）；阿肯那頓曾以新都阿瑪納推動阿頓崇拜。',
         turningPoint: '將阿頓祭祀推到王室宗教的核心，遷都阿瑪納，改變神廟、王室圖像與宗教權力的關係。',
         themes: ['religion', 'reform', 'diplomacy'],
-        inherited: '父親阿蒙霍特普三世留下空前繁榮的帝國，但底比斯的阿蒙祭司團財富與政治影響力已膨脹至足以制衡王權。',
-        choices: '原名阿蒙霍特普四世的他更名為「阿肯那頓」，與王后娜芙蒂蒂在中埃及荒漠興建新都阿赫塔頓（今阿瑪納），並推動寫實、親密的「阿瑪納藝術風格」，大幅削弱傳統神職集團。',
-        legacy: '雖然新信仰在其逝世後迅速遭廢除、外交檔案《阿瑪納泥板》也顯示西亞邊防鬆動，但這場宗教與藝術革命成為古埃及史上最具衝擊力的文化異數。',
-        quoteZh: '「唯獨你這位獨一無二的神，除你之外別無他神；你按自己的心意創造了大地。」',
-        quoteEn: 'Great Hymn to the Aten: "O sole god, like whom there is no other! Thou didst create the world according to thy desire."',
-        quoteSource: '《阿頓大讚美詩》（阿瑪納貴族阿伊墓壁銘文）',
-        quoteUrl: 'https://en.wikipedia.org/wiki/Amarna_Period',
+        inherited: "父親阿蒙霍特普三世留下繁榮的國家。常見說法認為底比斯阿蒙神廟的財富與影響力過大，促成了宗教改革，但這是後人推論，阿肯那頓的動機仍有爭議。",
+        choices: "原名阿蒙霍特普四世的他改名「阿肯那頓」，與王后娜芙蒂蒂在中埃及興建新都阿赫塔頓（今阿瑪納），並推動表現手法更自由的「阿瑪納藝術」；傳統神廟的地位與資源隨之下降。",
+        legacy: "新信仰在他死後不久即遭放棄。《阿瑪納書信》中附庸國的求援信，常被解讀為埃及在黎凡特的影響力鬆動，但這些信也有附庸互相攻訐的成分。這場宗教與藝術變革仍是古埃及史上最受矚目的轉折之一。",
+        quoteType: "原文譯文",
+        quoteZh: "「你這唯一的神啊，沒有別的神擁有你的權能。你按自己的心意創造了大地，那時只有你獨自一人：人、大小牲畜，地上一切用腳行走的，天上一切展翅飛翔的。」",
+        quoteEn: "O thou sole god, whose powers no other possesseth. Thou didst create the earth according to thy desire, while thou wast alone: men, all cattle large and small, all that are upon the earth, that go about upon their feet; all that are on high, that fly with their wings.",
+        quoteSource: "《阿頓大頌歌》（阿瑪納阿伊墓）。英譯：Breasted《A History of Egypt》p. 374（1905，公版）；中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/historyegyptfro00brea/page/374/mode/1up",
         milestones: [
-          { year: '約 1353 BCE', text: '以阿蒙霍特普四世之名即位，迅速抬升太陽神阿頓地位。' },
-          { year: '約 1348 BCE', text: '更名阿肯那頓並於中埃及宣告建立新都「阿赫塔頓」（阿瑪納）。' },
-          { year: '約 1336 BCE', text: '駕崩後新都迅速荒廢，留下珍貴的外交檔案《阿瑪納泥板》。' }
+          { year: "約 1352 BCE", text: "以阿蒙霍特普四世之名即位，迅速抬升太陽神阿頓的地位。" },
+          { year: "約 1348 BCE", text: "在位第 5 年前後改名阿肯那頓，選址興建新都阿赫塔頓（阿瑪納）。" },
+          { year: "約 1336 BCE", text: "去世；繼任者時期朝廷遷離，新都逐漸廢棄。1887 年在此發現《阿瑪納書信》。" }
         ],
         links: [
-          { title: 'Wikipedia：Amarna Period', url: 'https://en.wikipedia.org/wiki/Amarna_Period' },
-          { title: 'Britannica：List of Pharaohs', url: 'https://www.britannica.com/topic/list-of-pharaohs-of-ancient-Egypt' }
+          { title: "Breasted 1905｜《阿頓大頌歌》英譯（archive.org）", url: "https://archive.org/details/historyegyptfro00brea/page/374/mode/1up" },
+          { title: "Amarna Project｜阿瑪納城市考古", url: "https://www.amarnaproject.com/about-amarna/" }
         ],
         map: {
           start: {
@@ -1313,8 +1341,8 @@
         nameZh: '圖坦卡門',
         nameEn: 'Tutankhamun',
         epithet: '恢復阿蒙信仰的少年法老，因帝王谷完整陵墓聞名世界',
-        yearsText: '約 1333–1324 BCE',
-        startBce: 1333,
+        yearsText: "約 1336–1327 BCE",
+        startBce: 1336,
         reignYears: 9,
         capital: '底比斯／孟菲斯',
         plateImg: PLATES.newk,
@@ -1322,20 +1350,21 @@
         turningPoint: '朝廷撤離阿瑪納，重新資助阿蒙與傳統神廟。三千多年後，相對完整的 KV62 王陵留下大量生活與祭儀器物。',
         themes: ['religion', 'succession', 'monuments'],
         inherited: '年約九歲即位，接手的是宗教撕裂、傳統神廟荒廢、外交威信受損的後阿瑪納危機局面。',
-        choices: '在大臣阿伊與將軍霍倫海布輔佐下，少年法老將原名「圖坦卡頓」改為「圖坦卡門」，頒布《復辟碑》宣布重開阿蒙與諸神神廟，並將宮廷遷回孟菲斯與底比斯。',
-        legacy: '雖然在位僅約九年、年僅十餘歲便英年早逝，但 1922 年霍華德・卡特於帝王谷發掘的 KV62 陵墓（黃金面具與五千餘件陪葬品），讓世人得以窺見新王國宮廷工藝的真實樣貌。',
-        quoteZh: '「諸神的神廟自象島至三角洲沼澤皆已荒蕪……陛下遂立志使全埃及重回往昔秩序。」',
-        quoteEn: 'Restoration Stela of Tutankhamun at Karnak: "The temples of the gods and goddesses from Elephantine to the Delta marshes had fallen into neglect..."',
-        quoteSource: '卡納克神廟《圖坦卡門復辟碑》銘文',
-        quoteUrl: 'https://kids.britannica.com/students/article/ancient-Egypt/274132',
+        choices: "在大臣阿伊與將軍霍倫海布輔佐下，少年法老把名字從「圖坦卡頓」改為「圖坦卡門」，頒布《復興碑》宣布重開阿蒙與諸神神廟，並將宮廷遷回孟菲斯與底比斯。",
+        legacy: "在位僅約九年，十八、九歲便去世；但 1922 年霍華德・卡特在帝王谷發現的 KV62 王墓（黃金面具與五千餘件陪葬品），讓世人得以窺見新王國宮廷工藝的真實樣貌。",
+        quoteType: "原文譯文",
+        quoteZh: "「陛下登基為王時，從象島直到三角洲沼澤，眾男神女神的神廟都已荒廢……這片土地陷入混亂，眾神離棄了它。若派軍隊到賈希（敘利亞—巴勒斯坦）拓展埃及疆界，也毫無成果。」",
+        quoteEn: "When his majesty arose as king, the temples of the gods and goddesses, from Elephantine down to the marshes of the Delta, had fallen into decay … The land was in confusion, the gods forsook this land. If an army was sent to Djahy to extend the boundaries of Egypt, it had no success.",
+        quoteSource: "圖坦卡門《復興碑》（卡納克出土，現藏開羅）。英譯短摘依 Bennett（JEA 25, 1939）以來的通行譯文，各家措辭略有差異；中文為本站轉譯",
+        quoteUrl: "https://en.wikipedia.org/wiki/Restoration_Stela",
         milestones: [
-          { year: '約 1333 BCE', text: '年幼登基，不久即改名「圖坦卡門」（阿蒙神的活形象）。' },
-          { year: '約 1330 BCE', text: '遷離阿瑪納並頒布《復辟碑》，修復卡納克與路克索神廟。' },
-          { year: '約 1324 BCE', text: '早逝並匆促安葬於帝王谷 KV62 墓室，反令陵墓躲過後世大舉盜掘。' }
+          { year: "約 1336 BCE", text: "年約九歲即位，數年內由圖坦卡頓改名圖坦卡門（「阿蒙的活形象」）。" },
+          { year: "在位初期", text: "頒布《復興碑》（碑上年份殘缺），朝廷遷離阿瑪納，修復卡納克與路克索神廟。" },
+          { year: "約 1327 BCE", text: "去世並葬於帝王谷 KV62。墓在古代曾兩度遭盜，後來被上方的工人棚屋與堆積物掩蓋，才大致完整保存到 1922 年。" }
         ],
         links: [
-          { title: 'Britannica：Ancient Egypt', url: 'https://kids.britannica.com/students/article/ancient-Egypt/274132' },
-          { title: 'TheCollector：Essential Pharaohs', url: 'https://www.thecollector.com/essential-egyptian-pharaohs/' }
+          { title: "Digital Karnak｜圖坦卡門復興碑", url: "https://digitalkarnak.ucsc.edu/restoration-stela-of-tutankhamen/" },
+          { title: "埃及觀光暨古物部｜圖坦卡門墓 KV62", url: "https://egymonuments.gov.eg/monuments/tomb-of-tutankhamun/" }
         ],
         map: {
           start: {
@@ -1366,29 +1395,30 @@
         nameZh: '拉美西斯二世',
         nameEn: 'Ramesses II',
         epithet: '拉美西斯大帝，卡迭石戰役主角、埃及與西臺和約締約者',
-        yearsText: '1279–1213 BCE',
+        yearsText: "約 1279–1213 BCE",
         startBce: 1279,
         reignYears: 66,
         capital: '培爾—拉美西斯（東三角洲）',
         plateImg: PLATES.ramesses,
         plateCaption: '阿布辛貝岩窟神廟的四尊拉美西斯二世巨像，矗立於尼羅河畔展現帝國威儀。',
-        turningPoint: '在卡迭石與西臺帝國激戰後，於西元前 1259 年簽訂現存最早的一批跨國書面和平條約之一，開創數十年繁榮建設期。',
+        turningPoint: "在卡迭石與西臺帝國激戰後，約西元前 1259 年雙方締結和約，這是現存最完整的古代國際和約之一，此後是數十年的大規模建設期。",
         themes: ['diplomacy', 'monuments', 'warfare'],
         inherited: '父親塞提一世已重振軍威，但新興的安納托利亞強權西臺帝國正與埃及激烈爭奪敘利亞與黎凡特控制權。',
-        choices: '拉美西斯二世於東三角洲興建新都培爾—拉美西斯以貼近西亞前線；卡迭石戰役陷入僵局後，他展現務實外交手腕與西臺簽署《埃及—西臺和約》並聯姻，並將龐大國力投入阿布辛貝、拉美西姆與卡納克柱廳等建築工程。',
-        legacy: '在位長達 66 年，留下數量冠絕歷代法老的巨像、神廟與銘文，其和平條約副本至今仍陳列於聯合國總部作為外交典範。',
-        quoteZh: '「埃及大王與西臺大王締結永恆的善意與兄弟之盟，自今日起兩國永不再起戰端。」',
-        quoteEn: 'Egyptian–Hittite Peace Treaty (c. 1259 BCE): "There shall be good peace and good brotherhood between them forever."',
-        quoteSource: '《埃及—西臺和平條約》（卡納克神廟與哈圖沙泥板雙語存世）',
-        quoteUrl: 'https://www.worldhistory.org/Egyptian_Empire/',
+        choices: "拉美西斯二世在東三角洲興建新都培爾—拉美西斯以貼近西亞前線；卡迭石戰役陷入僵局後，與西臺締結《埃及—西臺和約》，在位第 34 年前後又迎娶西臺公主，並把龐大國力投入阿布辛貝、拉美西姆與卡納克柱廳等工程。",
+        legacy: "在位長達 66 年，留下的巨像、神廟與銘文數量在歷代法老中居首；聯合國總部陳列著哈圖沙出土楔形文字和約泥板的複製品。",
+        quoteType: "原文譯文",
+        quoteZh: "「……以求在我們之間締造永遠美好的和平與美好的兄弟情誼。……兩國之間永遠不得有敵對。」",
+        quoteEn: "…in order to bring about good peace and good brotherhood between us forever … There shall be no hostilities between them, forever.",
+        quoteSource: "《埃及—西臺和約》卡納克埃及文版本（另有哈圖沙出土的阿卡德語楔形文字版本）。英譯：Breasted《Ancient Records of Egypt》III §§375–376（1906，公版）；中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof03brea_0/page/167/mode/1up",
         milestones: [
-          { year: '1274 BCE', text: '率領四個軍團與西臺帝國爆發著名的「卡迭石戰車大戰」。' },
-          { year: '約 1259 BCE', text: '與西臺王哈圖西里三世簽署史上首份存世國際和平條約。' },
-          { year: '約 1244 BCE', text: '於下努比亞完成宏偉的阿布辛貝大小岩窟神廟。' }
+          { year: "約 1274 BCE", text: "在位第 5 年率四個軍團與西臺帝國在卡迭石交戰。" },
+          { year: "約 1259 BCE", text: "與西臺王哈圖西里三世締約，這是現存最完整的古代國際和約之一。" },
+          { year: "約 1264–1244 BCE", text: "在下努比亞興建阿布辛貝大小岩窟神廟。" }
         ],
         links: [
-          { title: 'Britannica：Ramses II', url: 'https://www.britannica.com/biography/Ramses-II-king-of-Egypt/Prosperity-during-the-reign-of-Ramses-II' },
-          { title: 'World History：Egyptian Empire', url: 'https://www.worldhistory.org/Egyptian_Empire/' }
+          { title: "Breasted 1906｜和約埃及文版本英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof03brea_0/page/167/mode/1up" },
+          { title: "聯合國｜埃及與西臺和約複製品", url: "https://www.un.org/ungifts/replica-peace-treaty-between-hattusilis-and-ramses-ii" }
         ],
         map: {
           start: {
@@ -1418,30 +1448,31 @@
         dynasty: '第二十王朝',
         nameZh: '拉美西斯三世',
         nameEn: 'Ramesses III',
-        epithet: '新王國最後一位偉大戰士法老，於青銅時代崩潰浪潮中力保埃及',
-        yearsText: '1186–1155 BCE',
-        startBce: 1186,
+        epithet: "新王國晚期，在「青銅時代晚期崩潰」中守住埃及本土的君主",
+        yearsText: "約 1184–1153 BCE",
+        startBce: 1184,
         reignYears: 31,
         capital: '培爾—拉美西斯／底比斯',
         plateImg: PLATES.ramesses,
-        plateCaption: '拉美西斯時代雄偉的砂岩神廟與壁面浮雕，記錄了埃及在三角洲迎戰海上民族的史詩海戰。',
+        plateCaption: '拉美西斯時代的砂岩神廟與壁面浮雕（示意圖）；麥迪納特哈布祭殿的浮雕描繪了迎戰海上民族的水戰。',
         turningPoint: '在西臺帝國與邁錫尼文明相繼覆滅的「青銅時代晚期崩潰」中，率領陸海軍成功擊退「海上民族」入侵，守住埃及命脈。',
         themes: ['warfare', 'transition', 'monuments'],
         inherited: '第十九王朝末年王室動盪，東地中海各地則因乾旱、饑荒與民族遷徙爆發連鎖崩潰，大批「海上民族」與利比亞部落接連進逼埃及。',
-        choices: '拉美西斯三世在黎凡特陸戰與尼羅河三角洲水戰中設下弓箭伏擊，徹底擊潰海上民族艦隊；同時在底比斯西岸興建宏偉的麥迪納特・哈布祭廟銘記戰功。',
-        legacy: '雖然成功避免埃及立即亡國，但長期軍費與通膨掏空國庫，任內爆發史上最早有記載的工匠罷工（代爾埃爾麥迪納）與宮廷暗殺案，新王國自此步向黃昏。',
-        quoteZh: '「沒有任何國家能抵擋他們的軍隊……但我已在尼羅河口設下天羅地網，將他們徹底殲滅於河岸。」',
-        quoteEn: 'Medinet Habu Inscription of Ramesses III: "No land could stand before their arms... Those who reached my frontier, their seed is not."',
-        quoteSource: '麥迪納特・哈布神廟《海上民族戰役浮雕》銘文',
-        quoteUrl: 'https://www.worldhistory.org/Egyptian_Empire/',
+        choices: "根據麥迪納特哈布祭殿的浮雕與銘文，拉美西斯三世在黎凡特邊境設防，並以戰船與岸上弓箭手在三角洲河口迎擊海上民族的船隊（這是王室版本的描述）；他也在底比斯西岸興建麥迪納特哈布祭殿紀念戰功。",
+        legacy: "埃及避開了立即崩潰，但長期的供應壓力持續累積：任內發生已知最早有文字記錄的罷工之一（代爾麥迪納王家工匠），晚年又爆發宮廷陰謀，新王國自此逐步衰落。",
+        quoteType: "原文譯文",
+        quoteZh: "「沒有一國能抵擋他們的兵鋒：從赫梯、科德、卡赫美士、阿瓦德到阿拉西亞，都被摧毀。……凡抵達我邊界的，他們的後裔就此斷絕，他們的心與靈魂永遠完結。」",
+        quoteEn: "Not one stood before their hands, from Kheta, Kode, Carchemish, Arvad, Alasa, they were wasted. … Those who reached my boundary, their seed is not; their heart and their soul are finished forever and ever.",
+        quoteSource: "麥迪納特哈布祭殿第 8 年海上民族戰役銘文。英譯：Breasted《Ancient Records of Egypt》IV §§64–66（1906，公版）；中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof0004jame_k7s1/page/37/mode/1up",
         milestones: [
-          { year: '1186 BCE', text: '即位第二十王朝，接連擊退利比亞部落對西三角洲的侵擾。' },
-          { year: '約 1177 BCE', text: '於三角洲河口發動伏擊海戰，大破「海上民族」聯軍。' },
-          { year: '約 1155 BCE', text: '爆發代爾埃爾麥迪納工匠罷工，不久後遭遇「後宮陰謀」遇刺身亡。' }
+          { year: "約 1184 BCE", text: "即位為第二十王朝第二位君主，在位第 5 年擊退進犯西三角洲的利比亞人。" },
+          { year: "約 1177 BCE", text: "在位第 8 年於邊境與三角洲河口擊退「海上民族」。" },
+          { year: "約 1155–1153 BCE", text: "在位第 29 年代爾麥迪納工匠因口糧延誤停工；其後爆發「後宮陰謀」，他不久去世（2012 年的 CT 研究顯示喉部有致命切傷）。" }
         ],
         links: [
-          { title: 'World History：Egyptian Empire', url: 'https://www.worldhistory.org/Egyptian_Empire/' },
-          { title: 'TheCollector：Essential Pharaohs', url: 'https://www.thecollector.com/essential-egyptian-pharaohs/' }
+          { title: "Breasted 1906｜麥迪納特哈布銘文英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof0004jame_k7s1/page/37/mode/1up" },
+          { title: "Wikipedia：Harem conspiracy（後宮陰謀）", url: "https://en.wikipedia.org/wiki/Harem_conspiracy" }
         ],
         map: {
           start: {
@@ -1471,30 +1502,31 @@
         dynasty: '第二十五王朝（庫施王朝）',
         nameZh: '皮耶',
         nameEn: 'Piye',
-        epithet: '來自努比亞的「黑法老」，以敬虔阿蒙信仰重新統一上下埃及',
-        yearsText: '約 744–714 BCE',
-        startBce: 744,
-        reignYears: 30,
+        epithet: "來自努比亞庫施王國、北上收服全埃及的國王（近代常稱「黑法老」）",
+        yearsText: "約 747–716 BCE",
+        startBce: 747,
+        reignYears: 31,
         capital: '納帕塔（兼治底比斯）',
         plateImg: PLATES.middle,
         plateCaption: '橫跨尼羅河谷與努比亞聖山的神廟建築，見證第25王朝復興古王國與中王國古典傳統。',
-        turningPoint: '約西元前 727 年自南方庫施王國北上平定分裂的三角洲諸侯，建立跨越埃及與蘇丹的龐大第二十五王朝。',
+        turningPoint: "約西元前 727 年自庫施北上，迫使分立的中埃及與三角洲諸侯臣服。第二十五王朝（庫施王朝）由前任卡什塔奠基，皮耶把勢力擴展到全埃及。",
         themes: ['unification', 'transition', 'religion'],
         inherited: '第三中間期埃及再度四分五裂，下埃及諸侯割據並面臨西亞新亞述帝國步步逼近的威脅。',
         choices: '虔誠崇拜阿蒙神的庫施國王皮耶率軍北上，攻克赫爾莫波利斯與孟菲斯，迫使北方領袖泰夫納赫特稱臣；他將自己定位為古埃及正統禮儀的守護者，而非外來征服者。',
-        legacy: '開啟橫跨尼羅河上游至地中海的「庫施王朝」，不僅大幅修繕底比斯神廟，更將古老的金字塔王陵傳統重新帶回努比亞土地。',
-        quoteZh: '「我所行一切皆依阿蒙神旨意；進入神殿前必須潔淨身心，方配得稱為兩地之王。」',
-        quoteEn: 'Victory Stela of Piye at Jebel Barkal, recording his northern campaign to reunify Egypt and his devotion to Amun.',
-        quoteSource: '巴爾卡爾山《皮耶勝利碑》（開羅埃及博物館典藏）',
-        quoteUrl: 'https://www.britannica.com/place/ancient-Egypt/Egypt-from-1076-bce-to-the-Macedonian-invasion',
+        legacy: "庫施王朝的勢力一度縱貫尼羅河上游到地中海；皮耶擴建巴爾卡爾山的阿蒙神廟，並以金字塔形王陵葬於庫魯（Ku 17），這是努比亞王室採用金字塔墓的開端（埃及本土早已不再興建王室金字塔）。",
+        quoteType: "原文譯文",
+        quoteZh: "「我以拉神對我的愛、以我鼻中重新充滿的生命起誓：我的馬匹挨餓，比你為遂己願所犯的任何惡行，更令我心痛。」",
+        quoteEn: "I swear, as Re loves me, and as my nostrils are rejuvenated with life, it is more grievous in my heart that my horses have suffered hunger, than any evil deed that thou hast done, in the prosecution of thy desire.",
+        quoteSource: "皮耶勝利碑（巴爾卡爾山出土，現藏開羅），皮耶在赫爾莫波利斯視察尼姆洛特馬廄時所說。英譯：Breasted《Ancient Records of Egypt》IV §850（1906，公版；Breasted 稱他為 Piankhi）；中文為本站轉譯",
+        quoteUrl: "https://archive.org/details/ancientrecordsof0004jame_k7s1/page/429/mode/1up",
         milestones: [
-          { year: '約 744 BCE', text: '於庫施都城納帕塔即位，將勢力穩固延伸至上埃及底比斯。' },
-          { year: '約 727 BCE', text: '親率大軍北征，連克中埃及與孟菲斯，接受北方諸侯臣服。' },
-          { year: '約 714 BCE', text: '駕崩後葬於努比亞埃爾庫魯金字塔墓地，開啟庫施王室金字塔傳統。' }
+          { year: "約 747 BCE", text: "於納帕塔即位，承接前任卡什塔時已延伸到上埃及的影響力。" },
+          { year: "約 727 BCE", text: "在位第 20 年前後北征，攻下赫爾莫波利斯與孟菲斯，接受北方諸侯臣服。" },
+          { year: "約 716 BCE", text: "去世，葬於庫魯的 Ku 17 金字塔墓。" }
         ],
         links: [
-          { title: 'Britannica：Egypt (1076–332 BCE)', url: 'https://www.britannica.com/place/ancient-Egypt/Egypt-from-1076-bce-to-the-Macedonian-invasion' },
-          { title: 'Wikipedia：Ancient Egypt', url: 'https://en.wikipedia.org/wiki/Ancient_Egypt' }
+          { title: "Breasted 1906｜皮耶勝利碑英譯（archive.org）", url: "https://archive.org/details/ancientrecordsof0004jame_k7s1/page/429/mode/1up" },
+          { title: "皮耶勝利碑｜Ritner 新譯（attalus.org）", url: "https://www.attalus.org/egypt/piye.html" }
         ],
         map: {
           start: {
@@ -1531,23 +1563,24 @@
         capital: '塞易斯（西三角洲）',
         plateImg: PLATES.early,
         plateCaption: '後期王朝時期復古風格的尼羅河神廟與商船，反映埃及在地中海貿易中的再度勃興。',
-        turningPoint: '巧妙借力希臘與呂底亞傭兵擺脫新亞述帝國附庸地位，重新統一埃及並引領最後一波本土文化復興。',
+        turningPoint: "在新亞述勢力退出埃及後，借助希臘與卡里亞傭兵擺脫附庸地位、重新統一埃及，並引領最後一波本土文化復興。",
         themes: ['unification', 'diplomacy', 'transition'],
         inherited: '新亞述帝國大軍剛攻陷底比斯並逐出庫施王朝，普薩美提克一世最初只是亞述扶植於三角洲塞易斯的附庸領主。',
-        choices: '他趁亞述帝國後院起火之際，引進愛奧尼亞與卡里亞「青銅武士」傭兵統一三角洲，並以和平外交讓女兒成為底比斯阿蒙神妻，兵不血刃收回上埃及；同時開放希臘商人在三角洲通商。',
+        choices: "他借助愛奧尼亞與卡里亞傭兵統一三角洲（希羅多德把這段寫成「青銅人」神諭應驗的故事），又在西元前 656 年讓女兒尼托克莉絲被立為底比斯「阿蒙神妻」的繼承人，和平取得上埃及；同時允許希臘商人在三角洲活動。",
         legacy: '在位 54 年使埃及重返獨立與富裕，藝術界刻意仿效古王國與中王國的古典美學（塞易斯文藝復興），並開啟埃及與希臘世界的深度交流。',
-        quoteZh: '「神諭應許，當海上出現身披青銅甲冑的戰士時，他必將成為全埃及的統治者。」',
-        quoteEn: 'Herodotus & Egyptian records recount how Psamtik I allied with Ionian and Carian bronze-armored mercenaries to unify Egypt and end Assyrian vassalage.',
-        quoteSource: '希羅多德《歷史》與普薩美提克一世收養碑文記載',
-        quoteUrl: 'https://en.wikipedia.org/wiki/Psamtik_I',
+        quoteType: "後世記載",
+        quoteZh: "「神諭回答說，當他看見青銅人從海上來時，就能報仇。……不久之後，一群為劫掠而航行的愛奧尼亞人和卡里亞人被迫在埃及海岸靠岸，身披青銅鎧甲登陸。」",
+        quoteEn: "the oracle answered that he would have vengeance when he saw men of bronze coming from the sea. … But after a short time, Ionians and Carians, voyaging for plunder, were forced to put in on the coast of Egypt, where they disembarked in their armor of bronze.",
+        quoteSource: "希羅多德《歷史》2.152（前 5 世紀，晚於事件約兩百年；神諭故事屬傳說）。英譯：A. D. Godley（Loeb, 1920）；中文為本站轉譯",
+        quoteUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0126%3Abook%3D2%3Achapter%3D152",
         milestones: [
-          { year: '664 BCE', text: '受亞述任命於塞易斯登基，創立第二十六王朝。' },
-          { year: '656–654 BCE', text: '和平整合底比斯並驅逐利比亞部族，完全掌控全埃及並脫離亞述控制。' },
-          { year: '約 620 BCE', text: '隨著亞述帝國崩解，派軍北進黎凡特維持區域均勢並拓展地中海貿易。' }
+          { year: "664 BCE", text: "在亞述扶植下於塞易斯即位，第二十六王朝開始。" },
+          { year: "656 BCE", text: "在位第 9 年，女兒尼托克莉絲被立為阿蒙神妻的繼承人（尼托克莉絲收養碑），和平取得底比斯。" },
+          { year: "約 616 BCE", text: "亞述衰落之際出兵黎凡特，並一度援助亞述對抗巴比倫。" }
         ],
         links: [
-          { title: 'Wikipedia：Psamtik I', url: 'https://en.wikipedia.org/wiki/Psamtik_I' },
-          { title: 'Britannica：Tefnakhte & 26th Dynasty', url: 'https://www.britannica.com/biography/Tefnakhte' }
+          { title: "希羅多德《歷史》2.152（Perseus）", url: "https://www.perseus.tufts.edu/hopper/text?doc=Perseus%3Atext%3A1999.01.0126%3Abook%3D2%3Achapter%3D152" },
+          { title: "Wikipedia：Psamtik I（普薩美提克一世）", url: "https://en.wikipedia.org/wiki/Psamtik_I" }
         ],
         map: {
           start: {
@@ -1577,30 +1610,31 @@
         dynasty: '托勒密王朝',
         nameZh: '托勒密一世',
         nameEn: 'Ptolemy I Soter',
-        epithet: '亞歷山大麾下名將，開創希臘化托勒密王朝與亞歷山大圖書館',
-        yearsText: '305–282 BCE（323 BCE 起任總督）',
+        epithet: "亞歷山大麾下將領，托勒密王朝的開創者",
+        yearsText: "305–282 BCE（323 BCE 起任總督；285 BCE 起與托勒密二世共治）",
         startBce: 305,
         reignYears: 23,
         capital: '亞歷山卓',
         plateImg: PLATES.ptolemy,
         plateCaption: '托勒密時期的亞歷山卓港、法羅斯燈塔與融合希臘列柱和埃及紙草柱頭的宏偉建築。',
-        turningPoint: '在亞歷山大大帝驟逝後據守埃及並自立為法老，將新都亞歷山卓打造成地中海世界的學術、貿易與文化首都。',
+        turningPoint: "在亞歷山大死後據守埃及，前 305 年稱王；在他與繼任者經營下，新城亞歷山卓成為地中海世界的學術與貿易中心。",
         themes: ['transition', 'monuments', 'religion', 'diplomacy'],
         inherited: '埃及先後歷經波斯統治與西元前 332 年亞歷山大大帝進駐；亞歷山大於 323 BCE 病逝後，龐大帝國陷入繼業者戰爭。',
-        choices: '托勒密一世果斷選取富庶易守的埃及為根據地，迎回亞歷山大靈柩安葬於亞歷山卓以彰顯正統；他一方面創設塞拉皮斯（Serapis）融合信仰與修復埃及神廟，一方面奠基亞歷山大博學園與圖書館，並啟動法羅斯燈塔工程。',
+        choices: "托勒密一世以富庶的埃及為根據地，前 321 年攔截亞歷山大的靈柩，先葬於孟菲斯（何時遷葬亞歷山卓，史料說法不一）；他推動塞拉皮斯崇拜（創立故事有傳說成分）並修復埃及神廟，為博學園與圖書館奠基（主要擴建一般歸於托勒密二世），法羅斯燈塔也在他晚年動工。",
         legacy: '開創統治埃及近三百年的托勒密王朝，使埃及成為希臘化時代最具影響力的知識與穀物經濟中心。',
-        quoteZh: '「托勒密以『救世主』（Soter）之名加冕為王，使亞歷山卓成為匯聚萬邦學者與商船的明燈。」',
-        quoteEn: 'Ptolemy I Soter assumed the title of Pharaoh in 305 BCE, establishing the Ptolemaic Dynasty and fostering the Museum and Library of Alexandria.',
-        quoteSource: '希臘化史籍與托勒密一世王朝建置紀年',
-        quoteUrl: 'https://www.worldhistory.org/egypt/',
+        quoteType: "後世記載",
+        quoteZh: "「拉古斯之子被稱為『救主』（Soter），這個稱號是羅得島人給他的。」",
+        quoteEn: "…while the son of Lagus is called Soter, a name given him by the Rhodians.",
+        quoteSource: "保薩尼亞斯《希臘志》1.8.6（2 世紀）。英譯：W. H. S. Jones（Loeb, 1918）；中文為本站轉譯。一般認為與他在前 305–304 年援助羅得島抵禦圍城有關；這是否就是他正式王號的由來，學界仍有討論",
+        quoteUrl: "https://www.perseus.tufts.edu/hopper/text?doc=Paus.+1.8.6",
         milestones: [
-          { year: '323 BCE', text: '亞歷山大大帝逝世，托勒密出任埃及總督並成功擊退繼業者聯軍入侵。' },
-          { year: '305 BCE', text: '正式稱王並接受法老頭銜，號稱「救世主」（Soter），建立托勒密王朝。' },
-          { year: '約 290 BCE', text: '規劃亞歷山大博學園、大圖書館與法羅斯燈塔，奠定地中海文化霸權。' }
+          { year: "323 BCE", text: "亞歷山大去世，托勒密出任埃及總督；前 321 年擊退佩爾狄卡斯的入侵。" },
+          { year: "305 BCE", text: "稱王。「救主」稱號據保薩尼亞斯記載來自羅得島人（約前 304 年）。" },
+          { year: "約 290–280 年代 BCE", text: "為博學園與圖書館奠基，法羅斯燈塔動工（多在托勒密二世時完成）。" }
         ],
         links: [
-          { title: 'World History：Ancient Egypt', url: 'https://www.worldhistory.org/egypt/' },
-          { title: 'Wikipedia：History of Ancient Egypt', url: 'https://en.wikipedia.org/wiki/History_of_ancient_Egypt' }
+          { title: "保薩尼亞斯《希臘志》1.8.6（Perseus）", url: "https://www.perseus.tufts.edu/hopper/text?doc=Paus.+1.8.6" },
+          { title: "Wikipedia：Ptolemy I Soter（托勒密一世）", url: "https://en.wikipedia.org/wiki/Ptolemy_I_Soter" }
         ],
         map: {
           start: {
@@ -1630,30 +1664,31 @@
         dynasty: '托勒密王朝',
         nameZh: '克麗奧佩脫拉七世',
         nameEn: 'Cleopatra VII',
-        epithet: '古埃及最後一位實權女法老，在羅馬擴張浪潮中力挽狂瀾',
+        epithet: "托勒密王朝最後一位實際掌權的君主，在羅馬擴張浪潮中力圖保全王國",
         yearsText: '51–30 BCE',
         startBce: 51,
         reignYears: 21,
         capital: '亞歷山卓',
         plateImg: PLATES.ptolemy,
         plateCaption: '亞歷山卓的宏偉海港與希臘—埃及合璧宮廷，見證三千年法老時代的最後餘暉。',
-        turningPoint: '精通多國語言且首度學會古埃及語的托勒密君主，透過與凱撒、安東尼結盟力圖保衛埃及獨立，最終於亞克興戰役敗給屋大維而結束法老紀元。',
+        turningPoint: "據普魯塔克記載，她通曉多種語言，是托勒密王室中第一位學會埃及語的君主；她先後與凱撒、安東尼結盟以保全王國，最終在亞克興海戰後敗給屋大維，埃及併入羅馬。",
         themes: ['succession', 'diplomacy', 'transition'],
-        inherited: '托勒密王朝後期深陷王室兄妹內鬥與國債危機，而羅馬共和國的軍事勢力已成為東地中海無可匹敵的主宰。',
-        choices: '克麗奧佩脫拉七世以卓越的外交與經濟手腕重整國內財政，先後結盟尤利烏斯・凱撒與馬克・安東尼，試圖借助羅馬內部勢力重振托勒密王國在地中海東岸的版圖與獨立地位。',
-        legacy: '西元前 31 年亞克興海戰敗北、前 30 年自盡後，埃及正式成為羅馬的行省，延續超過三千年的古埃及法老時代就此畫下句點。',
-        quoteZh: '「她不僅以機智與學識折服眾人，更是整個托勒密王室中第一位能直接用埃及語與子民對話的統治者。」',
-        quoteEn: 'Plutarch’s Life of Antony highlights Cleopatra VII’s multilingual diplomacy and her unique fluency in the Egyptian language among Ptolemaic rulers.',
-        quoteSource: '普魯塔克《希臘羅馬名人傳・安東尼傳》記載',
-        quoteUrl: 'https://www.worldhistory.org/egypt/',
+        inherited: "托勒密王朝後期深陷王室手足內鬥與債務問題，而羅馬共和國的軍事勢力已主宰東地中海。",
+        choices: "克麗奧佩脫拉七世先與弟弟托勒密十三世爭位，借凱撒之力重掌王權，後與安東尼結盟，試圖藉羅馬內部勢力保住並擴大托勒密王國在東地中海的版圖。",
+        legacy: "西元前 31 年亞克興海戰失利；前 30 年屋大維攻入亞歷山卓，她隨後身亡（羅馬作家記為自盡，毒蛇之說是流傳的版本，確切死因不明），埃及納入羅馬統治，延續約三千年的法老時代就此結束。",
+        quoteType: "後世記載",
+        quoteZh: "「她的舌頭像多弦的樂器，能隨意轉換成任何語言……據說她還懂得其他許多民族的語言，而在她之前的埃及國王，連學習本地語言都不曾嘗試，有些甚至連馬其頓方言都放棄了。」",
+        quoteEn: "her tongue, like an instrument of many strings, she could readily turn to whatever language she pleased … Nay, it is said that she knew the speech of many other peoples also, although the kings of Egypt before her had not even made an effort to learn the native language, and some actually gave up their Macedonian dialect.",
+        quoteSource: "普魯塔克《希臘羅馬名人傳・安東尼傳》27.3–4（2 世紀，晚於她約一百五十年）。英譯：B. Perrin（Loeb, 1920）；中文為本站轉譯",
+        quoteUrl: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html#27",
         milestones: [
-          { year: '51 BCE', text: '登基為托勒密王朝共同統治者，成為首位通曉古埃及語的王朝君主。' },
-          { year: '48–41 BCE', text: '先後與凱撒及安東尼結盟，穩固王位並一度重奪東地中海故土。' },
-          { year: '31–30 BCE', text: '亞克興海戰敗於屋大維，次年於亞歷山卓自盡，埃及併入羅馬行省。' }
+          { year: "51 BCE", text: "與弟弟托勒密十三世共同即位。" },
+          { year: "48–41 BCE", text: "先後與凱撒及安東尼結盟，穩住王位，並一度取回東地中海的部分故土。" },
+          { year: "31–30 BCE", text: "亞克興海戰敗於屋大維；次年亞歷山卓陷落，她身亡（羅馬作家記為自盡），埃及納入羅馬統治。" }
         ],
         links: [
-          { title: 'World History：Ancient Egypt', url: 'https://www.worldhistory.org/egypt/' },
-          { title: 'TheCollector：Essential Pharaohs', url: 'https://www.thecollector.com/essential-egyptian-pharaohs/' }
+          { title: "普魯塔克《安東尼傳》27（LacusCurtius 英譯）", url: "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Plutarch/Lives/Antony*.html#27" },
+          { title: "Live Science｜克麗奧佩脫拉墓址與證據", url: "https://www.livescience.com/where-is-cleopatra-tomb.html" }
         ],
         map: {
           start: {
@@ -1723,6 +1758,13 @@
     const elChoices = document.getElementById('narrative-choices');
     const elLegacy = document.getElementById('narrative-legacy');
     const elQuoteZh = document.getElementById('quote-zh');
+    const elQuoteType = document.getElementById('quote-type');
+    const QUOTE_TYPE_NOTES = {
+      '原文譯文': '古代文獻或銘文的譯文摘錄（中文由本站自公版英譯轉譯）',
+      '改寫摘要': '本站摘述原始資料的內容，不是逐字引文',
+      '後世記載': '晚於事件的古典作家記述，可能包含傳說',
+      '資料說明': '沒有可直接引用的原文，因此只作說明、不加引號'
+    };
     const elQuoteEn = document.getElementById('quote-en');
     const elQuoteSourceTitle = document.getElementById('quote-source-title');
     const elQuoteSourceLink = document.getElementById('quote-source-link');
@@ -1773,6 +1815,10 @@
 
     function getThemeById(id) {
       return THEMES.find(t => t.id === id);
+    }
+
+    function reignLabel(p) {
+      return p.reignText || `約 ${p.reignYears} 年`;
     }
 
     function pad2(n) {
@@ -1937,6 +1983,14 @@
       });
     }
 
+    const narrowSelect = window.matchMedia('(max-width: 640px)');
+    function optionLabel(p, idx) {
+      return narrowSelect.matches ? `${pad2(idx + 1)}. ${p.nameZh}` : `${pad2(idx + 1)}. ${p.nameZh}（${p.dynasty}・${p.yearsText.replace(/（.*）$/, '')}）`;
+    }
+    narrowSelect.addEventListener?.('change', () => {
+      for (const opt of elSelect.options) opt.textContent = optionLabel(PHARAOHS[Number(opt.value)], Number(opt.value));
+    });
+
     function initSelectDropdown() {
       elSelect.innerHTML = '';
       ERAS.forEach(era => {
@@ -1946,7 +2000,7 @@
           if (p.eraId === era.id) {
             const opt = document.createElement('option');
             opt.value = String(idx);
-            opt.textContent = `${pad2(idx + 1)}. ${p.nameZh}（${p.dynasty}・${p.yearsText}）`;
+            opt.textContent = optionLabel(p, idx);
             group.appendChild(opt);
           }
         });
@@ -1987,117 +2041,107 @@
       });
     }
 
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function svgEl(name, attrs = {}, parent) {
+      const node = document.createElementNS(SVG_NS, name);
+      for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+    function linearScale([d0, d1], [r0, r1]) {
+      return v => r0 + (v - d0) / (d1 - d0) * (r1 - r0);
+    }
+    // Monotone cubic (Fritsch–Carlson) path through points sorted by x, same shape as d3.curveMonotoneX
+    function monotonePath(pts) {
+      const n = pts.length;
+      if (n < 2) return n ? `M${pts[0][0]},${pts[0][1]}` : '';
+      const dx = [], m = [], t = [];
+      for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+      t[0] = m[0]; t[n - 1] = m[n - 2];
+      for (let i = 1; i < n - 1; i++) t[i] = (m[i - 1] * m[i] <= 0) ? 0 : (3 * (dx[i - 1] + dx[i])) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i]);
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 0; i < n - 1; i++) {
+        const h = dx[i] / 3;
+        d += `C${pts[i][0] + h},${pts[i][1] + h * t[i]} ${pts[i + 1][0] - h},${pts[i + 1][1] - h * t[i + 1]} ${pts[i + 1][0]},${pts[i + 1][1]}`;
+      }
+      return d;
+    }
+
     function renderSparklines() {
       const activeIdx = state.currentIndex;
       const pActive = PHARAOHS[activeIdx];
-      elSparkReignLabel.textContent = `約 ${pActive.reignYears} 年`;
-      elSparkYearLabel.textContent = pActive.yearsText;
+      elSparkReignLabel.textContent = typeof pActive.reignYears === 'number' ? `約 ${pActive.reignYears} 年${pActive.reignUncertain ? '・有爭議' : ''}` : '不詳';
+      elSparkYearLabel.textContent = pActive.yearsText.replace(/（.*）$/, '');
 
-      // 1. Reign Length Sparkline
-      const svgReign = d3.select('#sparkline-reign');
-      svgReign.selectAll('*').remove();
+      // 1. Reign length sparkline (unknown reigns are left as gaps)
+      const svgReign = document.getElementById('sparkline-reign');
+      svgReign.replaceChildren();
       const w = 360, h = 64, padX = 14, padY = 10;
-      const xScale = d3.scaleLinear().domain([0, PHARAOHS.length - 1]).range([padX, w - padX]);
-      const maxReign = d3.max(PHARAOHS, d => d.reignYears) || 70;
-      const yScale = d3.scaleLinear().domain([0, maxReign]).range([h - padY, padY]);
+      const xScale = linearScale([0, PHARAOHS.length - 1], [padX, w - padX]);
+      const maxReign = Math.max(...PHARAOHS.map(d => d.reignYears || 0)) || 70;
+      const yScale = linearScale([0, maxReign], [h - padY, padY]);
+      const known = PHARAOHS.map((d, i) => [i, d]).filter(([, d]) => typeof d.reignYears === 'number');
+      const pts = known.map(([i, d]) => [xScale(i), yScale(d.reignYears)]);
+      const line = monotonePath(pts);
+      if (pts.length) {
+        svgEl('path', { d: `${line}L${pts[pts.length - 1][0]},${h - padY}L${pts[0][0]},${h - padY}Z`, fill: 'rgba(197, 150, 59, 0.18)' }, svgReign);
+        svgEl('path', { d: line, fill: 'none', stroke: '#ECC383', 'stroke-width': 2 }, svgReign);
+      }
+      PHARAOHS.forEach((d, i) => {
+        const active = i === activeIdx;
+        const unknown = typeof d.reignYears !== 'number';
+        const hollow = unknown || d.reignUncertain;
+        const dot = svgEl('circle', {
+          class: 'spark-dot',
+          cx: xScale(i),
+          cy: unknown ? h - padY : yScale(d.reignYears),
+          r: active ? 5.5 : 3,
+          fill: active ? '#ECC383' : (hollow ? '#271A13' : '#73C0B2'),
+          stroke: hollow && !active ? '#73C0B2' : '#271A13',
+          'stroke-width': active ? 2 : (hollow ? 1.4 : 1)
+        }, svgReign);
+        dot.addEventListener('click', () => goToScene(i, { scroll: true }));
+        svgEl('title', {}, dot).textContent = `${d.nameZh}：${reignLabel(d)}`;
+      });
 
-      const area = d3.area()
-        .x((d, i) => xScale(i))
-        .y0(h - padY)
-        .y1(d => yScale(d.reignYears))
-        .curve(d3.curveMonotoneX);
-
-      const line = d3.line()
-        .x((d, i) => xScale(i))
-        .y(d => yScale(d.reignYears))
-        .curve(d3.curveMonotoneX);
-
-      svgReign.append('path')
-        .datum(PHARAOHS)
-        .attr('d', area)
-        .attr('fill', 'rgba(197, 150, 59, 0.18)');
-
-      svgReign.append('path')
-        .datum(PHARAOHS)
-        .attr('d', line)
-        .attr('fill', 'none')
-        .attr('stroke', '#ECC383')
-        .attr('stroke-width', 2);
-
-      svgReign.selectAll('circle')
-        .data(PHARAOHS)
-        .enter()
-        .append('circle')
-        .attr('class', 'spark-dot')
-        .attr('cx', (d, i) => xScale(i))
-        .attr('cy', d => yScale(d.reignYears))
-        .attr('r', (d, i) => i === activeIdx ? 5.5 : 3)
-        .attr('fill', (d, i) => i === activeIdx ? '#ECC383' : '#73C0B2')
-        .attr('stroke', '#271A13')
-        .attr('stroke-width', (d, i) => i === activeIdx ? 2 : 1)
-        .on('click', (event, d) => {
-          const idx = PHARAOHS.findIndex(item => item.id === d.id);
-          if (idx !== -1) goToScene(idx, { scroll: true });
-        })
-        .append('title')
-        .text(d => `${d.nameZh}：約 ${d.reignYears} 年`);
-
-      // 2. 3,000-Year Chronological Position Sparkline
-      const svgEra = d3.select('#sparkline-era');
-      svgEra.selectAll('*').remove();
+      // 2. 3,000-year chronological position sparkline
+      const svgEra = document.getElementById('sparkline-era');
+      svgEra.replaceChildren();
       const h2 = 56;
-      const xBce = d3.scaleLinear().domain([3200, 0]).range([padX, w - padX]);
-
-      svgEra.append('line')
-        .attr('x1', padX).attr('x2', w - padX)
-        .attr('y1', h2 / 2).attr('y2', h2 / 2)
-        .attr('stroke', '#795840').attr('stroke-width', 3).attr('stroke-linecap', 'round');
-
-      svgEra.append('line')
-        .attr('x1', padX).attr('x2', xBce(pActive.startBce))
-        .attr('y1', h2 / 2).attr('y2', h2 / 2)
-        .attr('stroke', '#73C0B2').attr('stroke-width', 3).attr('stroke-linecap', 'round');
-
-      svgEra.selectAll('circle')
-        .data(PHARAOHS)
-        .enter()
-        .append('circle')
-        .attr('class', 'spark-dot')
-        .attr('cx', d => xBce(d.startBce))
-        .attr('cy', h2 / 2)
-        .attr('r', (d, i) => i === activeIdx ? 6 : 3.2)
-        .attr('fill', (d, i) => i === activeIdx ? '#ECC383' : getEraById(d.eraId).color)
-        .attr('stroke', '#271A13')
-        .attr('stroke-width', (d, i) => i === activeIdx ? 2 : 1)
-        .on('click', (event, d) => {
-          const idx = PHARAOHS.findIndex(item => item.id === d.id);
-          if (idx !== -1) goToScene(idx, { scroll: true });
-        })
-        .append('title')
-        .text(d => `${d.nameZh}（${d.yearsText}）`);
-
-      // Year axis ticks
+      const xBce = linearScale([3200, 0], [padX, w - padX]);
+      svgEl('line', { x1: padX, x2: w - padX, y1: h2 / 2, y2: h2 / 2, stroke: '#795840', 'stroke-width': 3, 'stroke-linecap': 'round' }, svgEra);
+      svgEl('line', { x1: padX, x2: xBce(pActive.startBce), y1: h2 / 2, y2: h2 / 2, stroke: '#73C0B2', 'stroke-width': 3, 'stroke-linecap': 'round' }, svgEra);
+      PHARAOHS.forEach((d, i) => {
+        const active = i === activeIdx;
+        const dot = svgEl('circle', {
+          class: 'spark-dot', cx: xBce(d.startBce), cy: h2 / 2, r: active ? 6 : 3.2,
+          fill: active ? '#ECC383' : getEraById(d.eraId).color, stroke: '#271A13', 'stroke-width': active ? 2 : 1
+        }, svgEra);
+        dot.addEventListener('click', () => goToScene(i, { scroll: true }));
+        svgEl('title', {}, dot).textContent = `${d.nameZh}（${d.yearsText}）`;
+      });
       [3000, 2000, 1000, 30].forEach(yr => {
-        svgEra.append('text')
-          .attr('x', xBce(yr))
-          .attr('y', h2 - 5)
-          .attr('text-anchor', 'middle')
-          .attr('font-size', '9')
-          .attr('fill', '#DCC3A6')
-          .text(`${yr} BCE`);
+        svgEl('text', { x: xBce(yr), y: h2 - 5, 'text-anchor': 'middle', 'font-size': 9, fill: '#DCC3A6' }, svgEra).textContent = `${yr} BCE`;
       });
     }
 
-    // D3 + TopoJSON Interactive Egypt & Near East Vector Map
+    // Interactive Egypt & Near East map: local Natural Earth geometry + hand-written Mercator projection
     async function loadWorldAtlas() {
       try {
-        const res = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json');
-        if (!res.ok) throw new Error('Atlas load failed');
+        const res = await fetch('assets/nile-region.json');
+        if (!res.ok) throw new Error('Map geometry load failed');
         state.worldTopo = await res.json();
       } catch (err) {
         state.worldTopo = null;
       }
       renderMap();
+    }
+
+    function mercator(center, scale, translate) {
+      const rad = Math.PI / 180;
+      const my = lat => Math.log(Math.tan(Math.PI / 4 + lat * rad / 2));
+      const cy = my(center[1]);
+      return ([lon, lat]) => [translate[0] + scale * (lon - center[0]) * rad, translate[1] - scale * (my(lat) - cy)];
     }
 
     function renderMap() {
@@ -2107,7 +2151,6 @@
       elMapSubtitle.textContent = cfg.subtitle;
       elMapNote.textContent = cfg.note;
 
-      // Update Toggle Buttons
       if (state.mapMode === 'start') {
         elBtnMapStart.className = 'px-3 min-h-11 py-1 rounded font-semibold bg-[color:var(--bg-control)] text-white transition';
         elBtnMapPeak.className = 'px-3 min-h-11 py-1 rounded font-medium text-[color:var(--ink-muted)] hover:text-[color:var(--ink-main)] transition';
@@ -2119,163 +2162,84 @@
       const wrap = document.getElementById('egypt-map-wrap');
       const width = wrap.clientWidth || 420;
       const height = wrap.clientHeight || 320;
-      const svg = d3.select('#egypt-map-svg');
-      svg.selectAll('*').remove();
-      svg.attr('viewBox', `0 0 ${width} ${height}`);
-
+      const svg = document.getElementById('egypt-map-svg');
+      svg.replaceChildren();
+      svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
       const tooltip = document.getElementById('map-tooltip');
+      const project = mercator([32.5, 26.8], width * 2.25, [width * 0.48, height * 0.56]);
+      const ringPath = flat => {
+        let d = '';
+        for (let i = 0; i < flat.length; i += 2) {
+          const [x, y] = project([flat[i], flat[i + 1]]);
+          d += (i ? 'L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+        }
+        return d + 'Z';
+      };
 
-      const projection = d3.geoMercator()
-        .center([32.5, 26.8])
-        .scale(width * 2.25)
-        .translate([width * 0.48, height * 0.56]);
+      const defs = svgEl('defs', {}, svg);
+      const seaGrad = svgEl('linearGradient', { id: 'seaGrad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defs);
+      svgEl('stop', { offset: '0%', 'stop-color': '#23413F' }, seaGrad);
+      svgEl('stop', { offset: '100%', 'stop-color': '#172D2E' }, seaGrad);
+      svgEl('rect', { width, height, fill: 'url(#seaGrad)' }, svg);
 
-      const pathGen = d3.geoPath().projection(projection);
-
-      // Sea backdrop gradient
-      const defs = svg.append('defs');
-      const seaGrad = defs.append('linearGradient').attr('id', 'seaGrad').attr('x1', '0%').attr('y1', '0%').attr('x2', '0%').attr('y2', '100%');
-      seaGrad.append('stop').attr('offset', '0%').attr('stop-color', '#23413F');
-      seaGrad.append('stop').attr('offset', '100%').attr('stop-color', '#172D2E');
-
-      svg.append('rect').attr('width', width).attr('height', height).attr('fill', 'url(#seaGrad)');
-
-      if (state.worldTopo && typeof topojson !== 'undefined') {
-        const countries = topojson.feature(state.worldTopo, state.worldTopo.objects.countries).features;
-        svg.append('g')
-          .selectAll('path')
-          .data(countries)
-          .enter()
-          .append('path')
-          .attr('d', pathGen)
-          .attr('fill', d => {
-            const id = String(d.id).padStart(3, '0');
-            if (cfg.countries.includes(id)) return '#A87842';
-            if (cfg.influenceCountries.includes(id)) return '#78533C';
-            return '#49352A';
-          })
-          .attr('stroke', d => {
-            const id = String(d.id).padStart(3, '0');
-            if (cfg.countries.includes(id)) return '#E5B071';
-            if (cfg.influenceCountries.includes(id)) return '#BD8F70';
-            return '#765642';
-          })
-          .attr('stroke-width', d => {
-            const id = String(d.id).padStart(3, '0');
-            return cfg.countries.includes(id) ? 1.4 : 0.8;
-          });
+      if (state.worldTopo) {
+        const g = svgEl('g', {}, svg);
+        for (const country of state.worldTopo) {
+          const core = cfg.countries.includes(country.id);
+          const infl = cfg.influenceCountries.includes(country.id);
+          svgEl('path', {
+            d: country.r.map(ringPath).join(''),
+            'fill-rule': 'evenodd',
+            fill: core ? '#A87842' : infl ? '#78533C' : '#49352A',
+            stroke: core ? '#E5B071' : infl ? '#BD8F70' : '#765642',
+            'stroke-width': core ? 1.4 : 0.8
+          }, g);
+        }
       } else {
-        svg.append('text')
-          .attr('x', width / 2)
-          .attr('y', 22)
-          .attr('text-anchor', 'middle')
-          .attr('font-size', '11')
-          .attr('fill', '#DCC3A6')
-          .text('向量座標模式（底圖載入中或離線）');
+        svgEl('text', { x: width / 2, y: 22, 'text-anchor': 'middle', 'font-size': 11, fill: '#DCC3A6' }, svg).textContent = '向量座標模式（底圖載入中或離線）';
       }
 
-      // Nile river corridor line connecting verified river valley coordinates
-      const nileCoords = [
-        SITES.napata.coords,
-        SITES.abusimbel.coords,
-        SITES.thebes.coords,
-        SITES.abydos.coords,
-        SITES.amarna.coords,
-        SITES.memphis.coords,
-        SITES.delta.coords
-      ];
-      const nileGeo = { type: 'LineString', coordinates: nileCoords };
-      svg.append('path')
-        .datum(nileGeo)
-        .attr('d', pathGen)
-        .attr('fill', 'none')
-        .attr('stroke', '#73C0B2')
-        .attr('stroke-width', 2.4)
-        .attr('stroke-linecap', 'round')
-        .attr('opacity', 0.78);
+      const nileCoords = [SITES.napata, SITES.abusimbel, SITES.thebes, SITES.abydos, SITES.amarna, SITES.memphis, SITES.delta].map(s => project(s.coords));
+      svgEl('path', {
+        d: 'M' + nileCoords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L'),
+        fill: 'none', stroke: '#73C0B2', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0.78
+      }, svg);
 
-      // Campaign / Trade / Axis Arcs
-      const arcGroup = svg.append('g');
+      const arcGroup = svgEl('g', {}, svg);
       (cfg.arcs || []).forEach(([fromKey, toKey]) => {
         const s1 = SITES[fromKey], s2 = SITES[toKey];
         if (!s1 || !s2) return;
-        const p1 = projection(s1.coords);
-        const p2 = projection(s2.coords);
-        if (!p1 || !p2) return;
+        const p1 = project(s1.coords), p2 = project(s2.coords);
         const mx = (p1[0] + p2[0]) / 2 + (p1[1] - p2[1]) * 0.14;
         const my = (p1[1] + p2[1]) / 2 + (p2[0] - p1[0]) * 0.14;
-        arcGroup.append('path')
-          .attr('d', `M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}`)
-          .attr('fill', 'none')
-          .attr('stroke', '#FFAD72')
-          .attr('stroke-width', 2)
-          .attr('stroke-dasharray', '5,3')
-          .attr('opacity', 0.85);
+        svgEl('path', { d: `M${p1[0]},${p1[1]} Q${mx},${my} ${p2[0]},${p2[1]}`, fill: 'none', stroke: '#FFAD72', 'stroke-width': 2, 'stroke-dasharray': '5,3', opacity: 0.85 }, arcGroup);
       });
 
-      // Site Markers
-      const markerGroup = svg.append('g');
+      const markerGroup = svgEl('g', {}, svg);
       (cfg.sites || []).forEach(key => {
         const site = SITES[key];
         if (!site) return;
-        const pt = projection(site.coords);
-        if (!pt) return;
+        const pt = project(site.coords);
         const isCapital = key === cfg.capitalSite;
-
-        const g = markerGroup.append('g')
-          .attr('transform', `translate(${pt[0]}, ${pt[1]})`)
-          .style('cursor', 'pointer');
-
-        if (isCapital) {
-          g.append('circle')
-            .attr('r', 10)
-            .attr('fill', 'rgba(166, 58, 43, 0.22)');
-        }
-
-        g.append('circle')
-          .attr('r', isCapital ? 5.5 : 4.2)
-          .attr('fill', isCapital ? '#FFAD72' : '#5CA799')
-          .attr('stroke', '#2C1C10')
-          .attr('stroke-width', 1.6);
-
-        g.append('text')
-          .attr('x', 8)
-          .attr('y', 4)
-          .attr('font-size', isCapital ? '14' : '12')
-          .attr('font-weight', isCapital ? '700' : '600')
-          .attr('fill', '#F7EBDD')
-          .attr('paint-order', 'stroke')
-          .attr('stroke', '#24160F')
-          .attr('stroke-width', 3)
-          .text(isCapital ? `★ ${site.short}` : site.short);
-
-        g.on('mouseenter', () => {
+        const g = svgEl('g', { transform: `translate(${pt[0]}, ${pt[1]})`, style: 'cursor:pointer' }, markerGroup);
+        if (isCapital) svgEl('circle', { r: 10, fill: 'rgba(166, 58, 43, 0.22)' }, g);
+        svgEl('circle', { r: isCapital ? 5.5 : 4.2, fill: isCapital ? '#FFAD72' : '#5CA799', stroke: '#2C1C10', 'stroke-width': 1.6 }, g);
+        svgEl('text', {
+          x: 8, y: 4, 'font-size': isCapital ? 14 : 12, 'font-weight': isCapital ? 700 : 600,
+          fill: '#F7EBDD', 'paint-order': 'stroke', stroke: '#24160F', 'stroke-width': 3
+        }, g).textContent = isCapital ? `★ ${site.short}` : site.short;
+        g.addEventListener('mouseenter', () => {
           tooltip.innerHTML = `<div class="font-bold text-[color:var(--gold-warm)]">${site.name}</div><div class="mt-0.5">${site.desc}</div>`;
           tooltip.style.opacity = '1';
-          const left = Math.max(8, Math.min(width - 218, pt[0] + 12));
-          const top = Math.max(8, pt[1] - 42);
-          tooltip.style.left = `${left}px`;
-          tooltip.style.top = `${top}px`;
-        }).on('mouseleave', () => {
-          tooltip.style.opacity = '0';
+          tooltip.style.left = `${Math.max(8, Math.min(width - 218, pt[0] + 12))}px`;
+          tooltip.style.top = `${Math.max(8, pt[1] - 42)}px`;
         });
+        g.addEventListener('mouseleave', () => { tooltip.style.opacity = '0'; });
       });
 
-      // Geographic labels
-      const seaLabels = [
-        { text: '地中海', coords: [28.8, 32.8] },
-        { text: '紅海',   coords: [36.2, 24.0] }
-      ];
-      seaLabels.forEach(lbl => {
-        const pt = projection(lbl.coords);
-        if (!pt) return;
-        svg.append('text')
-          .attr('x', pt[0]).attr('y', pt[1])
-          .attr('font-size', '10.5')
-          .attr('font-style', 'italic')
-          .attr('fill', '#B3D5CF')
-          .attr('letter-spacing', '2')
-          .text(lbl.text);
+      [{ text: '地中海', coords: [28.8, 32.8] }, { text: '紅海', coords: [36.2, 24.0] }].forEach(lbl => {
+        const pt = project(lbl.coords);
+        svgEl('text', { x: pt[0], y: pt[1], 'font-size': 10.5, 'font-style': 'italic', fill: '#B3D5CF', 'letter-spacing': 2 }, svg).textContent = lbl.text;
       });
     }
 
@@ -2389,7 +2353,7 @@
 
       // Stats
       elStatCapital.textContent = p.capital;
-      elStatDuration.textContent = `約 ${p.reignYears} 年`;
+      elStatDuration.textContent = reignLabel(p);
 
       // Turning Point & Clickable Theme Pills
       elTurningPoint.textContent = p.turningPoint;
@@ -2416,6 +2380,10 @@
       elLegacy.textContent = p.legacy;
 
       // Quote
+      const quoteType = p.quoteType || '改寫摘要';
+      elQuoteType.textContent = quoteType;
+      elQuoteType.title = QUOTE_TYPE_NOTES[quoteType] || '';
+      elQuoteZh.classList.toggle('quote-note', quoteType === '資料說明');
       elQuoteZh.textContent = p.quoteZh;
       elQuoteEn.textContent = p.quoteEn;
       elQuoteSourceTitle.textContent = p.quoteSource;
@@ -2569,6 +2537,9 @@
     initReadingProgress();
     renderAll();
     loadWorldAtlas();
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
     document.addEventListener('DOMContentLoaded', () => {
       window.renderPharaohDepth?.(PHARAOHS[state.currentIndex]);
       window.adventureMap?.initialize(PHARAOHS, ERAS, index => {

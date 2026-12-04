@@ -3,11 +3,11 @@
     narmer: ["d/d7", "Chambers_B17_and_B18_(Umm_el-Qa'ab).jpg", "Oesermaatra0069（推定）", "PD", "烏姆卡伯 B17／B18 墓室現況", 330],
     djoser: ["8/82", "Step_Pyramid_of_Djoser.jpg", "Dr. Ondřej Havelka", "by-sa/4.0", "薩卡拉階梯金字塔", 960],
     khufu: ["e/e7", "Great_Pyramid_of_Giza_-_Pyramid_of_Khufu.jpg", "Douwe C. van der Zee", "by-sa/4.0", "吉薩古夫大金字塔", 960],
-    pepi2: ["4/44", "PepiIIPyramid.jpg", "Jon Bodsworth", "free", "南薩卡拉佩皮二世金字塔遺址", 330],
+    pepi2: ["4/44", "PepiIIPyramid.jpg", "Jon Bodsworth", "free-use", "南薩卡拉佩皮二世金字塔遺址", 330],
     mentuhotep2: ["7/74", "Mortuary_Temple_of_Mentuhotep_II_from_the_Mortuary_Temple_of_Hatshepsut,_Luxor,_LG,_EGY_(48010482218).jpg", "Warren LeMay", "CC0", "從哈特謝普蘇特祭殿看門圖霍特普二世祭殿遺址", 960],
     senusret3: ["5/56", "Piramide-senusret3.png", "Jolle~commonswiki（推定）", "by-sa/3.0", "達舒爾的辛努塞爾特三世金字塔", 0],
     ahmose1: ["c/cc", "Pyramid_of_Ahmose,_Abydos,_1998.png", "Wannabe Egyptologist", "by-sa/3.0", "阿拜多斯金字塔遺址，1998 年", 0],
-    hatshepsut: ["7/7f", "Hatshepsut_Temple.jpg", "James G. Howes", "free", "代爾巴哈里峭壁下的哈特謝普蘇特祭殿", 960],
+    hatshepsut: ["7/7f", "Hatshepsut_Temple.jpg", "James G. Howes", "attribution", "代爾巴哈里峭壁下的哈特謝普蘇特祭殿", 960],
     thutmose3: ["7/7f", "Egypt.KV34.01.jpg", "Hajor", "by-sa/3.0", "帝王谷 KV34，圖特摩斯三世墓", 0],
     akhenaten: ["e/e1", "Defaced_relief_of_Akhenaten_and_Nefertiti_from_Akhenaten’s_Royal_Tomb.jpg", "Bruce Allardice", "by-sa/2.0", "阿瑪納皇家墓內的阿頓祭祀浮雕", 960],
     tutankhamun: ["0/0e", "Tutankhamun_KV62_burial_chamber_and_sarcophagus.jpg", "Romagy", "by-sa/4.0", "帝王谷 KV62 的石棺與壁畫", 960],
@@ -51,7 +51,7 @@
     { chapters: ['akhenaten'], region: 'amarna', coords: [30.9852, 27.6262], type: 'tomb', name: '阿瑪納皇家墓 26 號', note: '入口藏在阿瑪納古城東側的皇家谷地。', source: 'https://www.amarnaproject.com/amarna-the-place/royal-tomb/' },
     { chapters: ['tutankhamun'], region: 'thebes', coords: [32.60150, 25.74020], type: 'tomb', name: '圖坦卡門墓 KV62', note: '墓室不大，彩繪集中在埋葬室的牆面。', source: 'https://egymonuments.gov.eg/monuments/tomb-of-tutankhamun/' },
     { chapters: ['ramesses2'], region: 'thebes', coords: [32.60166, 25.74074], type: 'tomb', name: '拉美西斯二世墓 KV7', note: '神廟位於更南方的阿布辛貝。岩窟墓則在帝王谷。', source: 'https://en.wikipedia.org/wiki/KV7' },
-    { chapters: ['ramesses3'], region: 'thebes', coords: [32.60125, 25.74000], type: 'tomb', name: '拉美西斯三世墓 KV11', note: '墓道開鑿於帝王谷的岩層，與他在梅迪奈特哈布的祭殿分處兩地。', source: 'https://vici.org/vici/45243/' },
+    { chapters: ['ramesses3'], region: 'thebes', coords: [32.60125, 25.74000], type: 'tomb', name: '拉美西斯三世墓 KV11', note: '墓道開鑿於帝王谷的岩層，與他在麥迪納特哈布的祭殿分處兩地。', source: 'https://vici.org/vici/45243/' },
     { chapters: ['piye'], region: 'kush', coords: [31.77093, 18.40947], type: 'pyramid', name: '庫魯皮耶墓 Ku 17', note: '位於今日蘇丹。原有金字塔上部已不存。', source: 'https://vici.org/vici/21588/?lang=en' },
     { chapters: ['psamtik1'], region: 'delta', coords: [30.76833, 30.96472], type: 'city', name: '塞易斯古都遺址', note: '尼羅河三角洲西部的第二十六王朝都城。', source: 'https://www.ees.ac.uk/resource/sais.html' },
     { chapters: ['ptolemy1', 'cleopatra7'], region: 'delta', coords: [29.9187, 31.2058], type: 'city', name: '亞歷山卓古城區', note: '兩幕共享古城入口。克麗奧佩脫拉七世的墓址仍未確認。', source: 'https://egymonuments.gov.eg/historical-periods/ptolemaic-period/' },
@@ -101,7 +101,7 @@
       if (!view.region || x < 15 || x > W - 15 || y < 25 || y > H - 20) return '';
       return '<g transform="translate(' + x + ' ' + y + ')"><circle r="4" fill="#ffebb6" stroke="#473321" stroke-width="2"/><text y="22" text-anchor="middle" class="terrain-label" font-size="17">' + mountain.name + '</text></g>';
     }).join('');
-    const mapLabels = view.region ? '' : '<text x="230" y="32">地中海</text><text x="275" y="276" transform="rotate(-12 275 276)">埃及</text><text x="287" y="483">蘇丹</text><text x="196" y="356">尼羅河</text>';
+    const mapLabels = view.region ? '' : '<text x="230" y="32">地中海</text><text x="275" y="276" transform="rotate(-12 275 276)">埃及</text><text x="287" y="483">蘇丹</text><text x="96" y="436">尼羅河</text>';
     el('adventure-terrain').innerHTML =
       '<defs><linearGradient id="ocean-shade" x2="0" y2="1"><stop stop-color="#17363a"/><stop offset="1" stop-color="#2a5955"/></linearGradient></defs>' +
       '<rect width="480" height="530" fill="#2b1809" opacity=".09"/>' +
@@ -149,9 +149,13 @@
     const [, , author, license] = photo;
     container.append(externalLink(photoPage(photo), author + '／Wikimedia Commons'));
     if (license.startsWith('by')) {
-      container.append(' · ', externalLink('https://creativecommons.org/licenses/' + license + '/', 'CC ' + license.replace('/', ' ').toUpperCase()));
+      const [kind, version] = license.split('/');
+      const name = 'CC ' + kind.toUpperCase() + ' ' + version;
+      const terms = kind === 'by-sa' ? '（姓名標示—相同方式分享）' : '（姓名標示）';
+      container.append(' · 授權 ', externalLink('https://creativecommons.org/licenses/' + license + '/', name + terms));
+      if (kind === 'by-sa') container.append('；以縮圖顯示，可能經版面裁切，改作須以相同授權分享');
     } else {
-      container.append(' · ' + ({ PD: '公有領域', CC0: 'CC0', free: '來源頁授權' })[license]);
+      container.append(' · ' + ({ PD: '公有領域', CC0: 'CC0 公眾領域貢獻', 'free-use': '著作權人允許自由使用（Copyrighted free use，見來源頁）', attribution: '著作權人允許使用，須標示作者（見來源頁）' })[license]);
     }
   }
 
@@ -204,6 +208,7 @@
     const picture = createElement('span', 'pin-image');
     placeImage(picture, photo, type);
     pin.append(picture, createElement('span', 'pin-anchor'), createElement('span', 'pin-label', pinCode));
+    if (pinCode.length > 3) pin.classList.add('pin-multi');
     if (shift) {
       const leader = createElement('span', 'pin-leader');
       leader.style.width = Math.hypot(shift, 9) + 'px';
@@ -244,7 +249,7 @@
         const photo = photos[entry.photo];
         usedPhotos.add(photo);
         addControls({
-          photo, code: 'ABCDEFG'[i], title: entry.label, subtitle: entry.caption, coords: entry.overview,
+          photo, code: 'ABCDEFG'[i], shift: ({ abydos: -34, thebes: 10 })[id] || 0, title: entry.label, subtitle: entry.caption, coords: entry.overview,
           frame, type: ['city', 'pyramid', 'tomb', 'ruin', 'tomb', 'rock', 'pyramid'][i], active: view.site?.region === id, action: () => {
             if (view.traveling) return;
             view.region = id;
@@ -326,7 +331,9 @@
   function scrollToMap() {
     const heading = el('adventure-heading');
     heading.focus({ preventScroll: true });
-    heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const card = heading.closest('.adventure-intro') || heading;
+    const top = card.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: Math.max(0, top - el('explore-nav').offsetHeight - 8), behavior: 'instant' });
   }
 
   function showMap(region, valley = false) {
