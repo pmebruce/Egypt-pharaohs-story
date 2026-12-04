@@ -430,3 +430,84 @@ body[data-adventure-view="story"] #explore-nav,
   position: absolute;
   inset: 0;
 }
+
+/* 第二批：中間期、年表說明、年代信心、原典摘譯、館藏文物 */
+.history-gap-range {
+  background: repeating-linear-gradient(135deg, #9c8466 0 3px, #3a2a1e 3px 7px);
+  outline: 1px solid #f7d8a55c;
+}
+.history-marker {
+  position: absolute;
+  top: -.38rem;
+  transform: translateX(-50%);
+  color: #ffe1aa;
+  font-size: .8rem;
+  line-height: 1;
+  text-shadow: 0 0 2px #000;
+}
+.history-gap {
+  margin-top: 1.1rem;
+  padding: .7rem clamp(.65rem, 3vw, 1.25rem);
+  border: 1px dashed #8f6d4c;
+  border-radius: .6rem;
+  background: #241812;
+  color: #f3dfc2;
+}
+.history-gap[hidden] { display: none; }
+.history-gap h3 { color: #e9c58e; font-size: 1.1rem; font-weight: 700; }
+.history-gap time { color: #e5cba7; font-size: .9rem; }
+.history-gap p { margin-top: .35rem; font-size: .97rem; line-height: 1.6; }
+.chrono-note {
+  margin-top: 1rem;
+  padding: .8rem .9rem;
+  border: 1px solid #765336;
+  border-radius: .75rem;
+  background: #221713;
+  color: #f3dfc2;
+  line-height: 1.65;
+}
+.chrono-note summary { min-height: 44px; display: flex; list-style: none; align-items: center; cursor: pointer; color: #f4d29b; font-size: 1.1rem; font-weight: 700; }
+.chrono-note p { margin-top: .6rem; font-size: .97rem; }
+.chrono-note ul { margin-top: .6rem; padding-left: 1.1rem; list-style: disc; font-size: .93rem; }
+.chrono-note a { color: #f2c27a; text-decoration: underline; overflow-wrap: anywhere; }
+.chrono-table-wrap { margin-top: .7rem; overflow-x: auto; }
+.chrono-table { width: 100%; min-width: 34rem; border-collapse: collapse; font-size: .9rem; }
+.chrono-table th, .chrono-table td { padding: .4rem .5rem; border: 1px solid #5d4330; text-align: left; vertical-align: top; }
+.chrono-table thead th { background: #34241a; color: #f4d29b; }
+.chrono-table tbody th { color: #f4d29b; font-weight: 600; white-space: nowrap; }
+.conf-chip {
+  padding: .1rem .6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.conf-chip[data-level="高"] { background: #23452f; color: #d9f2df; border-color: #4f8a62; }
+.conf-chip[data-level="中"] { background: #4a3a17; color: #f7e3b0; border-color: #a98a3e; }
+.conf-chip[data-level="低"] { background: #4d2419; color: #f8d4c8; border-color: #a5543d; }
+.conf-note { margin-top: .5rem; font-size: .95rem; line-height: 1.6; color: var(--ink-muted); }
+.conf-note strong { color: var(--gold-warm); }
+#lightbox-caption { white-space: pre-line; }
+#primary-excerpt-content .excerpt-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: 1.05rem; color: var(--ink-main); }
+.excerpt-kind { font-size: .8rem; font-weight: 700; padding: .05rem .5rem; border-radius: .3rem; background: var(--bg-control); color: var(--gold-warm); border: 1px solid var(--border-soft); white-space: nowrap; }
+.excerpt-kind-zh { color: var(--ink-main); }
+.excerpt-zh { margin-top: .6rem; padding: .2rem 0 .2rem .9rem; border-left: 3px solid var(--gold-warm); font-size: 1.1rem; line-height: 1.8; color: var(--ink-main); }
+.excerpt-en { margin-top: .6rem; }
+.excerpt-en summary { min-height: 44px; display: flex; list-style: none; align-items: center; cursor: pointer; color: var(--gold-warm); font-weight: 600; }
+.excerpt-en summary::-webkit-details-marker { display: none; }
+.excerpt-en summary::after { content: "展開 ＋"; margin-left: .6rem; font-size: .85rem; font-weight: 500; }
+.excerpt-en[open] summary::after { content: "收起 −"; }
+.chrono-note summary::-webkit-details-marker { display: none; }
+.chrono-note summary::after { content: "展開 ＋"; margin-left: auto; padding-left: .6rem; font-size: .85rem; font-weight: 500; }
+.chrono-note[open] summary::after { content: "收起 −"; }
+.excerpt-en p { font-size: .98rem; line-height: 1.65; color: var(--ink-muted); font-style: italic; }
+.excerpt-cite, .excerpt-note { margin-top: .5rem; font-size: .95rem; line-height: 1.6; color: var(--ink-muted); }
+.excerpt-cite a, .artifact-credit a { color: var(--gold-warm); text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
+.artifact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: .9rem; }
+.artifact-card { display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: .6rem; overflow: hidden; background: var(--bg-subtle); }
+.artifact-thumb { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #1b130f; cursor: zoom-in; }
+.artifact-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.artifact-thumb:focus-visible { outline: 2px solid var(--gold-warm); outline-offset: -2px; }
+.artifact-card figcaption { display: flex; flex-direction: column; gap: .25rem; padding: .6rem .7rem .7rem; font-size: .9rem; line-height: 1.5; color: var(--ink-main); }
+.artifact-card figcaption strong { font-size: .98rem; }
+.artifact-meta, .artifact-credit { color: var(--ink-muted); }

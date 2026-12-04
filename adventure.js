@@ -369,6 +369,7 @@
       group.hidden = themed && !hasTombs;
       el('history-link-' + era.id).hidden = themed && !hasTombs;
     });
+    document.querySelectorAll('.history-gap').forEach(gap => { gap.hidden = themed; });
     chapters.forEach((chapter, index) => {
       const highlight = tombRoute[chapter.id];
       const card = timelineCards[index];
@@ -389,6 +390,13 @@
     if (card.hidden) setTimelineFilter(false);
     focusTimelineItem(card, restorePosition ? timeline.offset : 24);
   }
+
+  const chronoGaps = {
+    era1: { label: '第一中間期', span: '約 2160–2055 BCE', from: 2181, to: 2055, text: '古王國中央權力瓦解，地方州長各自為政，北方的赫拉克利奧波利斯與南方的底比斯長期對峙，直到門圖霍特普二世重新統一。約 2181–2160 BCE 的第七、八王朝，各家年表歸屬不同。' },
+    era2: { label: '第二中間期', span: '約 1650–1550 BCE', from: 1650, to: 1550, text: '西克索人在三角洲建立第十五王朝，底比斯的第十七王朝與之對抗，最後由雅赫摩斯一世逐出。' },
+    era5: { label: '第三中間期', span: '約 1069–664 BCE', from: 1069, to: 747, text: '新王國結束後王權分裂：北方塔尼斯的國王與南方底比斯的阿蒙大祭司並立，之後利比亞裔王朝興起。約 747 BCE 起，庫施的第二十五王朝向北擴張，與本期後段重疊。' },
+    era6: { label: '後期王朝其餘時段與波斯統治', span: '約 610–332 BCE', from: 610, to: 332, marker: 343, text: '第二十六王朝延續到 525 BCE，之後波斯征服埃及（第一次波斯統治，第二十七王朝，525–404 BCE）。埃及隨後恢復獨立（第二十八至三十王朝，404–343 BCE）。第三十王朝的奈克塔內布二世（約 360–343 BCE 在位）是最後一位埃及本土出身的法老；343 BCE 波斯再度征服（第二次波斯統治，343–332 BCE），332 BCE 亞歷山大進入埃及。' }
+  };
 
   function initializeTimeline() {
     const spans = chapterEras.map(era => era.span.match(/\d+/g).map(Number));
@@ -446,6 +454,25 @@
         timelineCards[index] = card;
         section.append(card);
       });
+
+      const gap = chronoGaps[era.id];
+      if (gap) {
+        const gapBand = createElement('span', 'history-range history-gap-range');
+        gapBand.style.left = position(gap.from) + '%';
+        gapBand.style.width = position(gap.to) - position(gap.from) + '%';
+        gapBand.setAttribute('aria-hidden', 'true');
+        scale.append(gapBand);
+        if (gap.marker) {
+          const marker = createElement('span', 'history-marker', '◆');
+          marker.style.left = position(gap.marker) + '%';
+          marker.title = '前 343 年：最後一位埃及本土法老奈克塔內布二世失國';
+          marker.setAttribute('aria-hidden', 'true');
+          scale.append(marker);
+        }
+        const gapSection = createElement('section', 'history-gap');
+        gapSection.append(createElement('h3', 'font-serif-display', gap.label), createElement('time', '', gap.span), createElement('p', '', gap.text));
+        el('history-chapters').append(gapSection);
+      }
     });
 
     [oldest, 2000, 1000, latest].forEach((year, index) => {

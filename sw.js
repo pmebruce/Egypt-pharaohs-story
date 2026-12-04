@@ -1,13 +1,14 @@
 // Service worker: versioned offline cache for the site shell.
 // Bump CACHE_VERSION whenever any precached file changes.
-const CACHE_VERSION = 'egypt-pharaohs-v1';
+const CACHE_VERSION = 'egypt-pharaohs-v2';
 const PRECACHE = [
   './',
   'index.html',
-  'tailwind.css?v=1',
-  'adventure.css?v=5',
-  'adventure.js?v=5',
+  'tailwind.css?v=2',
+  'adventure.css?v=6',
+  'adventure.js?v=6',
   'pharaoh-depth.js?v=2',
+  'pharaoh-extras.js?v=1',
   'manifest.webmanifest',
   'assets/nile-region.json',
   'assets/favicon-48.png',

@@ -8,10 +8,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png" />
   <title>古埃及史：法老與時代（約 3100 BCE — 30 BCE）</title>
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="stylesheet" href="tailwind.css?v=1" />
-  <link rel="stylesheet" href="adventure.css?v=5" />
-  <script src="adventure.js?v=5" defer></script>
+  <link rel="stylesheet" href="tailwind.css?v=2" />
+  <link rel="stylesheet" href="adventure.css?v=6" />
+  <script src="adventure.js?v=6" defer></script>
   <script src="pharaoh-depth.js?v=2" defer></script>
+  <script src="pharaoh-extras.js?v=1" defer></script>
   <style>
     :root {
       color-scheme: dark;
@@ -330,9 +331,35 @@
     <section class="history-scale-panel" aria-labelledby="history-scale-title">
       <h3 id="history-scale-title" class="font-serif-display">年代總覽</h3>
       <div id="history-scale" aria-label="按年份比例排列的時期"></div>
-      <p class="adventure-note">約西元前 3100–30 年。色帶標示各幕涵蓋的年代，留白表示這套故事未收錄的時段。</p>
+      <p class="adventure-note">約西元前 3100–30 年。色帶標示各幕涵蓋的年代；斜紋標示本站沒有設幕的中間期與後期王朝；其餘留白是新王國中未收錄的時段。◆ 標示前 343 年：最後一位埃及本土法老奈克塔內布二世失國。</p>
       <div id="history-era-links" aria-label="跳到時期"></div>
     </section>
+    <details id="chrono-note" class="chrono-note">
+      <summary class="font-serif-display">年表說明：為什麼各家年代不一樣？</summary>
+      <p>古埃及的絕對年代，是用王表、在位年數、少數天文紀錄和放射性碳定年拼接出來的。第二十六王朝（664 BCE）以後年代大致確定，越往前各家差距越大。本站以 Shaw 主編的年表（2000）為主，下表列出另兩種常被引用的結果。</p>
+      <div class="chrono-table-wrap">
+        <table class="chrono-table">
+          <thead><tr><th scope="col">項目</th><th scope="col">Shaw（2000）</th><th scope="col">Hornung 等（2006）</th><th scope="col">放射性碳定年</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">第一王朝開始</th><td>約 3000 BCE（本站沿用常見的「約 3100」）</td><td>約 2900 BCE（±25）</td><td>Dee 等（2013）：阿哈即位 3111–3045 BCE（68% 機率）；3218–3035 BCE（95%）</td></tr>
+            <tr><th scope="row">左塞爾即位</th><td>約 2667 BCE</td><td>2592 BCE（±25）</td><td>Bronk Ramsey 等（2010）：2691–2625 BCE</td></tr>
+            <tr><th scope="row">古夫在位</th><td>約 2589–2566 BCE</td><td>2509–2483 BCE（±25）</td><td>—</td></tr>
+            <tr><th scope="row">中王國開始</th><td>約 2055 BCE</td><td>約 1980 BCE</td><td>—</td></tr>
+            <tr><th scope="row">新王國開始</th><td>約 1550 BCE</td><td>約 1539 BCE</td><td>Bronk Ramsey 等（2010）：1570–1544 BCE</td></tr>
+            <tr><th scope="row">圖特摩斯三世</th><td>1479–1425 BCE</td><td>1479–1425 BCE</td><td>—</td></tr>
+            <tr><th scope="row">拉美西斯二世</th><td>1279–1213 BCE</td><td>1279–1213 BCE</td><td>—</td></tr>
+            <tr><th scope="row">後期王朝開始</th><td>664 BCE（第二十六王朝）</td><td>約 722 BCE（第二十五王朝起算）</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>放射性碳結果是論文報告的模型區間。Bronk Ramsey 等指出，他們的新王國結果最接近 Shaw 的年表，並顯示新王國可能比 Shaw 早約十年開始；古王國則比部分歷史年表更早。</p>
+      <ul>
+        <li><a href="https://www.artic.edu/digital-publications/42/ancient-egyptian-art-at-the-art-institute-of-chicago/192/ancient-egyptian-chronology" target="_blank" rel="noopener noreferrer">Shaw（2000）年表｜芝加哥藝術博物館轉引</a></li>
+        <li><a href="https://doi.org/10.1163/9789047404002" target="_blank" rel="noopener noreferrer">Hornung、Krauss、Warburton 編《Ancient Egyptian Chronology》（Brill, 2006）年表 pp. 490–495</a></li>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3780825/" target="_blank" rel="noopener noreferrer">Dee 等（2013）Proc. R. Soc. A 469: 20130395，表 1</a></li>
+        <li><a href="https://doi.org/10.1126/science.1189395" target="_blank" rel="noopener noreferrer">Bronk Ramsey 等（2010）Science 328: 1554–1557，摘要</a></li>
+      </ul>
+    </details>
     <div id="history-filters" role="group" aria-label="時間線閱讀方式">
       <button id="history-all" type="button" aria-pressed="true">全部 17 幕</button>
       <button id="history-tombs" type="button" aria-pressed="false">王陵怎麼變</button>
@@ -373,6 +400,7 @@
           <span id="stage-era-badge" class="px-2.5 py-0.5 rounded-full bg-[color:var(--bg-control)] text-white font-medium"></span>
           <span id="stage-dynasty-badge" class="px-2.5 py-0.5 rounded-full bg-[color:var(--bg-subtle)] text-[color:var(--gold-warm)] border border-[color:var(--border-soft)] font-medium"></span>
           <span id="stage-years" class="font-mono font-semibold text-[color:var(--gold-warm)]"></span>
+          <span id="stage-confidence" class="conf-chip" hidden></span>
         </div>
         <h2 id="stage-heading" tabindex="-1" class="font-serif-display text-3xl sm:text-4xl font-bold text-[color:var(--ink-main)] tracking-tight">
           <span id="stage-name-zh"></span>
@@ -380,6 +408,7 @@
         </h2>
         <button id="chapter-history" class="min-h-11 rounded-md border border-[color:var(--border-strong)] bg-[color:var(--bg-selected)] px-3 text-sm font-semibold text-[color:var(--gold-warm)]" type="button" hidden></button>
         <p id="stage-epithet" class="text-lg text-[color:var(--ink-muted)] mt-1.5 leading-relaxed"></p>
+        <p id="stage-confidence-note" class="conf-note" hidden></p>
       </div>
     </section>
 
@@ -442,6 +471,18 @@
         <section id="site-media" class="card-museum rounded-xl p-5 sm:p-6" hidden aria-labelledby="site-media-title">
           <h3 id="site-media-title" class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">遺跡與文物</h3>
           <div id="site-media-content" class="mt-2"></div>
+        </section>
+
+        <section id="primary-excerpt" class="card-museum rounded-xl p-5 sm:p-6" hidden aria-labelledby="primary-excerpt-title">
+          <h3 id="primary-excerpt-title" class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">原典摘譯</h3>
+          <p class="text-sm text-[color:var(--ink-muted)] mt-0.5">英文取自公版譯本並附頁碼連結；中文為本站摘譯，「……」表示中間有刪節。</p>
+          <div id="primary-excerpt-content" class="mt-3"></div>
+        </section>
+
+        <section id="artifact-gallery" class="card-museum rounded-xl p-5 sm:p-6" hidden aria-labelledby="artifact-gallery-title">
+          <h3 id="artifact-gallery-title" class="font-serif-display text-lg font-bold text-[color:var(--ink-main)]">館藏文物</h3>
+          <p class="text-sm text-[color:var(--ink-muted)] mt-0.5">博物館開放資料（CC0）與已逾著作權期的圖版。點圖放大；年代為館方標示，可能與本站年表略有不同。</p>
+          <div id="artifact-grid" class="artifact-grid mt-3"></div>
         </section>
       </div>
 
@@ -637,10 +678,10 @@
     <!-- Footer -->
     <footer class="text-sm text-[color:var(--ink-muted)] pt-2 pb-6 border-t border-[color:var(--border-soft)] space-y-1.5 leading-relaxed">
       <p>
-        <strong>年表說明：</strong>第二十六王朝（664 BCE）以前的年代都是約數，越早誤差越大，不同學者的年表可相差數十年。本站在位年代以 Ian Shaw 主編《The Oxford History of Ancient Egypt》（2000）的年表為主（經<a class="underline" href="https://www.artic.edu/digital-publications/42/ancient-egyptian-art-at-the-art-institute-of-chicago/192/ancient-egyptian-chronology" target="_blank" rel="noopener noreferrer">芝加哥藝術博物館年表</a>轉引）；該表未列的君主，依各幕所附資料採常見年代。共收錄 8 個時期、17 幕代表性法老。
+        <strong>年表說明：</strong>第二十六王朝（664 BCE）以前的年代都是約數，越早誤差越大，不同學者的年表可相差數十年。本站在位年代以 Ian Shaw 主編《The Oxford History of Ancient Egypt》（2000）的年表為主（經<a class="underline" href="https://www.artic.edu/digital-publications/42/ancient-egyptian-art-at-the-art-institute-of-chicago/192/ancient-egyptian-chronology" target="_blank" rel="noopener noreferrer">芝加哥藝術博物館年表</a>轉引）；該表未列的君主，依各幕所附資料採常見年代。共收錄 8 個時期、17 幕代表性法老。各幕標題旁的「年代信心」標示該時代年代的可靠程度，並附 Hornung 等（2006）年表作對照；三種年表的比較見「時間線」頁的年表說明。
       </p>
       <p>
-        <strong>地圖與圖版：</strong>各幕的「疆域與重心」小地圖以 Natural Earth 現代國界（world-atlas 1:50m，已存於本站）為底，國界僅用來示意古代勢力範圍；遺址點為考古遺址經緯度。「沿尼羅河探訪」地圖為簡化繪製的場景插畫。時代圖版與場景插圖都是本站示意繪製，不是文物照片；遺跡照片取自 Wikimedia Commons，作者與授權逐張標示。
+        <strong>地圖與圖版：</strong>各幕的「疆域與重心」小地圖以 Natural Earth 現代國界（world-atlas 1:50m，已存於本站）為底，國界僅用來示意古代勢力範圍；遺址點為考古遺址經緯度。「沿尼羅河探訪」地圖為簡化繪製的場景插畫。時代圖版與場景插圖都是本站示意繪製，不是文物照片；遺跡照片取自 Wikimedia Commons，作者與授權逐張標示。「館藏文物」的圖像來自紐約大都會藝術博物館 Open Access（CC0）與 Wikimedia Commons 上的 CC0 或公有領域檔案，逐張附館藏頁與授權連結。
       </p>
       <p>
         <strong>摘句標示：</strong>原文譯文＝古代文獻或銘文的譯文摘錄，中文由本站自公版英譯轉譯；改寫摘要＝本站摘述，不是逐字引文；後世記載＝晚於事件的古典作家記述，可能含傳說；資料說明＝沒有可直接引用的原文。
